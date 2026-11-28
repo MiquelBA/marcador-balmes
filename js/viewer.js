@@ -1,8 +1,14 @@
 import {
   sb, loadTeam, syncServerClock, serverNow, remainingMs, fmtClock, ordinal, fmtDate, esc, sides,
   unlockAudio, playSound, keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
-} from './common.js?v=9';
-import { showFinalEffect } from './effects.js?v=9';
+} from './common.js?v=10';
+import { showFinalEffect } from './effects.js?v=10';
+import { play as playMascot, createDetector, EVENT_NAMES } from './mascot.js?v=10';
+import { applyXmas } from './xmas.js?v=10';
+
+applyXmas();
+const detector = createDetector();
+const DEMO = new URLSearchParams(location.search).has('demo');
 
 const $ = (id) => document.getElementById(id);
 document.addEventListener('click', (e) => { if (e.target.closest('[data-portrait-ok]')) document.body.classList.add('portrait-ok'); });
@@ -51,9 +57,14 @@ async function fetchLatest() {
 function setMatch(m, { silent = false } = {}) {
   const prev = match;
   match = m;
+  if (!prev || !m || prev.id !== m.id) detector.reset();
   if (!silent && prev && m && prev.id === m.id) {
     if (m.sound_seq > prev.sound_seq && m.sound_at && serverNow() - Date.parse(m.sound_at) < 8000) onSound(m.sound);
     if (prev.status === 'live' && m.status === 'finished') setTimeout(() => showFinalEffect(m, team.name), 300);
+    else if (m.status === 'live') {
+      const ev = detector.onChange(prev, m);
+      if (ev) playMascot(ev, `${m.id}|${m.score_us}-${m.score_them}|${m.current_period}`);
+    }
   }
   render(prev);
 }
@@ -132,6 +143,8 @@ function tick() {
     return;
   }
   const ms = remainingMs(match);
+  const tense = detector.onTick(match, ms);
+  if (tense) playMascot(tense, `${match.id}|${match.score_us}-${match.score_them}|t${Math.floor(ms / 15000)}`);
   const txt = fmtClock(ms);
   if (txt !== lastClockText) {
     clock.textContent = txt;
@@ -176,6 +189,7 @@ async function lastFinishedInfo() {
   try {
     team = await loadTeam();
     if (!team) { document.body.innerHTML = '<div class="empty"><h2>Equip no trobat</h2></div>'; return; }
+    if (DEMO) { startDemo(); return; }
     await syncServerClock();
     await fetchLatest();
     subscribe();
@@ -184,3 +198,53 @@ async function lastFinishedInfo() {
     toast('Error de connexió. Torna-ho a provar.', 4000);
   }
 })();
+
+/* ============================================================
+   Mode demostració (?demo): per provar les animacions sense partit
+   ============================================================ */
+function startDemo() {
+  const now = new Date().toISOString();
+  const base = {
+    id: 'demo', team_id: team.id, opponent: 'Escola Rival', is_home: true, location: 'Pavelló', match_date: todayISO(),
+    num_periods: 4, period_seconds: 600, current_period: 1, score_us: 10, score_them: 10,
+    period_scores: [{ us: 10, them: 10 }, { us: 0, them: 0 }, { us: 0, them: 0 }, { us: 0, them: 0 }],
+    clock_running: true, clock_remaining_ms: 480000, clock_updated_at: now, status: 'live', sound_seq: 0, created_at: now,
+  };
+  setMatch(base, { silent: true });
+  const add = (side, pts) => {
+    const k = side === 'us' ? 'score_us' : 'score_them';
+    setMatch({ ...match, [k]: match[k] + pts, clock_updated_at: new Date().toISOString(), clock_remaining_ms: remainingMs(match) });
+  };
+  const panel = document.createElement('div');
+  panel.className = 'demo-panel';
+  panel.innerHTML = `
+    <button class="demo-toggle">🧸 Demo</button>
+    <div class="demo-body">
+      <b>Simula el partit</b>
+      <div class="demo-row">
+        <button data-a="us1">Balmes +1</button><button data-a="us2">Balmes +2</button><button data-a="us3">Balmes +3</button>
+        <button data-a="them2">Rival +2</button><button data-a="them3">Rival +3</button>
+      </div>
+      <div class="demo-row"><button data-a="last">Últim quart ajustat</button><button data-a="reset">Reiniciar 10–10</button></div>
+      <b>Animacions directes</b>
+      <div class="demo-row">${Object.entries(EVENT_NAMES).map(([k, v]) => `<button data-ev="${k}">${v}</button>`).join('')}</div>
+      <b>Final de partit</b>
+      <div class="demo-row"><button data-fin="win">Guanyem</button><button data-fin="loss">Perdem</button><button data-fin="tie">Empat</button></div>
+    </div>`;
+  document.body.appendChild(panel);
+  panel.querySelector('.demo-toggle').onclick = () => panel.classList.toggle('open');
+  panel.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.classList.contains('demo-toggle')) return;
+    const a = b.dataset.a;
+    if (a === 'us1') add('us', 1); if (a === 'us2') add('us', 2); if (a === 'us3') add('us', 3);
+    if (a === 'them2') add('them', 2); if (a === 'them3') add('them', 3);
+    if (a === 'last') setMatch({ ...match, current_period: match.num_periods, score_them: match.score_us + 1, clock_remaining_ms: 100000, clock_updated_at: new Date().toISOString() }, { silent: true });
+    if (a === 'reset') { detector.reset(); setMatch({ ...base, clock_updated_at: new Date().toISOString() }, { silent: true }); }
+    if (b.dataset.ev) playMascot(b.dataset.ev, Math.random() * 1e9);
+    if (b.dataset.fin) {
+      const f = { win: [42, 38], loss: [36, 40], tie: [40, 40] }[b.dataset.fin];
+      showFinalEffect({ ...match, score_us: f[0], score_them: f[1], status: 'finished' }, team.name);
+    }
+  });
+  $('start').classList.add('hidden');
+}

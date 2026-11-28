@@ -1,4 +1,6 @@
-import { sb, loadTeam, fmtDate, esc, outcome, ordinal, withTeam } from './common.js?v=9';
+import { sb, loadTeam, fmtDate, esc, outcome, ordinal, withTeam } from './common.js?v=10';
+import { applyXmas } from './xmas.js?v=10';
+applyXmas({ garland: false });
 
 const $ = (id) => document.getElementById(id);
 let team, all = [];
