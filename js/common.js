@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
-import { SUPABASE_URL, SUPABASE_KEY, DEFAULT_TEAM, SCHOOL, ENV } from './config.js?v=14';
+import { SUPABASE_URL, SUPABASE_KEY, DEFAULT_TEAM, SCHOOL, ENV } from './config.js?v=16';
 
 /* Distintiu visible a l'entorn de proves, perquè ningú el confongui amb el de veritat */
 if (ENV === 'proves') {

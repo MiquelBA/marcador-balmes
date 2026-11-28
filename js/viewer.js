@@ -1,11 +1,11 @@
 import {
   sb, loadTeam, syncServerClock, serverNow, remainingMs, fmtClock, ordinal, fmtDate, esc, sides,
   keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
-} from './common.js?v=14';
-import { showFinalEffect } from './effects.js?v=14';
-import { play as playMascot, createDetector, EVENT_NAMES, load3D, clips3D, previewClip } from './mascot.js?v=14';
-import { applyXmas } from './xmas.js?v=14';
-import { showReaction } from './reactions.js?v=14';
+} from './common.js?v=16';
+import { showFinalEffect } from './effects.js?v=16';
+import { play as playMascot, createDetector, EVENT_NAMES, load3D, clips3D, previewClip } from './mascot.js?v=16';
+import { applyXmas } from './xmas.js?v=16';
+import { showReaction } from './reactions.js?v=16';
 
 applyXmas();
 const detector = createDetector();
@@ -201,6 +201,7 @@ function startDemo() {
       <div class="demo-row"><button data-a="last">Últim quart ajustat</button><button data-a="reset">Reiniciar 10–10</button></div>
       <b>Animacions directes</b>
       <div class="demo-row">${Object.entries(EVENT_NAMES).map(([k, v]) => `<button data-ev="${k}">${v}</button>`).join('')}</div>
+      <div class="demo-row"><button data-shot="1">🏀 Tir a cistella</button></div>
       <b>Reaccions de l'administrador</b>
       <div class="demo-row"><button data-rx="gif">GIF Mr. Bean</button><button data-rx="text">Missatge</button></div>
       <b>Ós 3D: totes les animacions</b>
@@ -225,6 +226,7 @@ function startDemo() {
     if (b.dataset.rx === 'gif') showReaction({ kind: 'gif', url: 'https://media.giphy.com/media/kfRlTZDvhLCPvOEey8/200.webp' });
     if (b.dataset.rx === 'text') showReaction({ kind: 'text', text: '🛡️ DEFENSA!' });
     if (b.dataset.clip) previewClip(b.dataset.clip);
+    if (b.dataset.shot) playMascot('two', Math.random() * 1e9, { prop: 'ball' });
     if (b.dataset.ev) playMascot(b.dataset.ev, Math.random() * 1e9);
     if (b.dataset.fin) {
       const f = { win: [42, 38], loss: [36, 40], tie: [40, 40] }[b.dataset.fin];

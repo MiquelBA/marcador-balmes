@@ -7,9 +7,9 @@
    - L'"atzar" surt del resultat del partit: tots els pares veuen la mateixa animació.
    ============================================================ */
 
-import * as B3 from './bear3d.js?v=14';
+import * as B3 from './bear3d.js?v=16';
 
-const SVG_URL = 'assets/mascota.svg?v=14';
+const SVG_URL = 'assets/mascota.svg?v=16';
 let svgText = null;
 const svgReady = fetch(SVG_URL).then((r) => r.text()).then((t) => { svgText = t; }).catch(() => {});
 
@@ -106,7 +106,7 @@ export function previewClip(name) {
 }
 
 const ENTRANCES = { s: ['up', 'left', 'right', 'peek'], m: ['up', 'drop', 'left', 'right', 'spin'], l: ['drop', 'up', 'spin', 'left', 'right'] };
-const SIZES = { s: 'min(40dvh, 30vw)', m: 'min(56dvh, 40vw)', l: 'min(74dvh, 54vw)' };
+const SIZES = { s: 'min(38dvh, 28vw)', m: 'min(50dvh, 36vw)', l: 'min(64dvh, 46vw)' };
 
 /* ---------- Capa ---------- */
 let layer = null;
@@ -145,7 +145,7 @@ export async function play(event, seed, opts = {}) {
 }
 
 /* ---------- Una animació ---------- */
-function run(event, seed, { xmas = document.body.classList.contains('xmas') } = {}) {
+function run(event, seed, { xmas = document.body.classList.contains('xmas'), prop: forceProp = null } = {}) {
   const preview = event === '__preview';
   const previewClipName = preview ? seed : null;
   if (preview) { event = 'lead'; seed = Math.random(); }
@@ -155,7 +155,9 @@ function run(event, seed, { xmas = document.body.classList.contains('xmas') } = 
   const act = pickFresh(r, event + 'a', ev.acts);
   let prop = pickFresh(r, event + 'p', ev.props);
   if (prop === 'snow' && !xmas) prop = 'stars';
-  const entrance = pick(r, ENTRANCES[ev.size]);
+  if (forceProp) prop = forceProp;
+  let entrance = pick(r, ENTRANCES[ev.size]);
+  if (entrance === 'peek' && B3.isReady()) entrance = 'up';   // l'ós 3D sempre sencer
   const texts = TEXTS[event].concat(xmas && XMAS_TEXTS[event] ? XMAS_TEXTS[event] : []);
   const text = pickFresh(r, event + 't', texts);
   const dur = ev.dur;
@@ -165,7 +167,7 @@ function run(event, seed, { xmas = document.body.classList.contains('xmas') } = 
   stage.className = `mascot-stage size-${ev.size}`;
   if (ev.size === 'l') stage.classList.add('dim');
   const wrap = document.createElement('div');
-  wrap.className = 'mascot';
+  wrap.className = B3.isReady() ? 'mascot is3d' : 'mascot';
   wrap.style.setProperty('--mw', SIZES[ev.size]);
   // Ós 3D si està carregat; si no, l'ós 2D articulat
   const use3D = B3.isReady() && (preview || !!CLIPS3D[event]);
@@ -322,32 +324,103 @@ function run(event, seed, { xmas = document.body.classList.contains('xmas') } = 
 }
 
 /* ---------- Objectes ---------- */
-const BALL = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#F07B22" stroke="#2B2233" stroke-width="6"/>
-<path d="M4,50 H96 M50,4 V96 M18,18 C36,36 36,64 18,82 M82,18 C64,36 64,64 82,82" fill="none" stroke="#2B2233" stroke-width="5"/></svg>`;
-const HOOP = `<svg viewBox="0 0 120 120"><rect x="10" y="4" width="100" height="62" rx="6" fill="#fff" stroke="#2B2233" stroke-width="5"/>
-<rect x="38" y="24" width="44" height="30" fill="none" stroke="#D62C3A" stroke-width="5"/>
-<path d="M28,66 H92 L82,112 H38 Z" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="6 5"/>
-<rect x="22" y="62" width="76" height="8" rx="4" fill="#F07B22" stroke="#2B2233" stroke-width="4"/></svg>`;
+/* Pilota de bàsquet (amb volum) */
+const BALL = `<svg viewBox="0 0 100 100"><defs><radialGradient id="bg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFB066"/><stop offset=".55" stop-color="#EE7A1F"/><stop offset="1" stop-color="#A4470A"/></radialGradient></defs>
+<circle cx="50" cy="50" r="46" fill="url(#bg)" stroke="#3A1A08" stroke-width="3.5"/>
+<g fill="none" stroke="#3A1A08" stroke-width="3.2" stroke-linecap="round"><path d="M4,52 Q50,40 96,52"/><path d="M52,4 Q40,50 52,96"/><path d="M17,17 C38,32 40,68 20,86"/><path d="M83,15 C62,32 60,68 82,86"/></g>
+<ellipse cx="34" cy="28" rx="13" ry="8" fill="#fff" opacity=".28" transform="rotate(-30 34 28)"/></svg>`;
+
+/* Cistella en dues capes: darrere (tauler + part de darrere del cèrcol) i davant (part de davant + xarxa) */
+const RIM = { cx: 100, cy: 124, rx: 46, ry: 11 };
+function hoopBack() {
+  return `<svg viewBox="0 0 200 215"><defs>
+    <linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDE3EF"/></linearGradient></defs>
+    <rect x="8" y="2" width="184" height="114" rx="10" fill="url(#board)" stroke="#2B2233" stroke-width="5"/>
+    <rect x="17" y="11" width="166" height="96" rx="5" fill="none" stroke="#1F3685" stroke-width="5"/>
+    <path d="M24,20 L60,20" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+    <rect x="70" y="44" width="60" height="46" fill="none" stroke="#D62C3A" stroke-width="6"/>
+    <rect x="90" y="108" width="20" height="14" rx="2" fill="#5A5F6B" stroke="#2B2233" stroke-width="3"/>
+    <path d="M${RIM.cx - RIM.rx},${RIM.cy} A${RIM.rx},${RIM.ry} 0 0 1 ${RIM.cx + RIM.rx},${RIM.cy}" fill="none" stroke="#B4500E" stroke-width="7" stroke-linecap="round"/>
+  </svg>`;
+}
+function hoopFront() {
+  // xarxa de rombes
+  const rows = 5, cols = 9, top = RIM.cy + 2, bot = 200;
+  const pts = [];
+  for (let k = 0; k <= rows; k++) {
+    const t = k / rows, y = top + (bot - top) * t;
+    const half = RIM.rx * (1 - 0.42 * t);
+    pts.push(Array.from({ length: cols }, (_, i) => [RIM.cx - half + (2 * half * i) / (cols - 1), y + Math.sin((i / (cols - 1)) * Math.PI) * RIM.ry * (1 - t) * 0.9]));
+  }
+  let net = '';
+  for (let k = 0; k < rows; k++) for (let i = 0; i < cols; i++) {
+    const a = pts[k][i];
+    if (i > 0) { const b = pts[k + 1][i - 1]; net += `M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)} `; }
+    if (i < cols - 1) { const b = pts[k + 1][i + 1]; net += `M${a[0].toFixed(1)},${a[1].toFixed(1)} L${b[0].toFixed(1)},${b[1].toFixed(1)} `; }
+  }
+  return `<svg viewBox="0 0 200 215">
+    <g class="net"><path d="${net}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".92"/></g>
+    <path d="M${RIM.cx - RIM.rx},${RIM.cy} A${RIM.rx},${RIM.ry} 0 0 0 ${RIM.cx + RIM.rx},${RIM.cy}" fill="none" stroke="#F07B22" stroke-width="7" stroke-linecap="round"/>
+    <path d="M${RIM.cx - RIM.rx + 6},${RIM.cy + 4} A${RIM.rx},${RIM.ry} 0 0 0 ${RIM.cx + RIM.rx - 10},${RIM.cy + 6}" fill="none" stroke="#FFC48A" stroke-width="2" opacity=".7"/>
+  </svg>`;
+}
+
+/* Tir a cistella amb física: paràbola, efecte de profunditat i xarxa que es mou */
+function shotProp(stage, t0, r) {
+  const W = innerWidth, H = innerHeight;
+  const hw = Math.min(H * 0.2, W * 0.15);           // amplada de la cistella
+  const s = hw / 200;
+  const hx = W / 2 + (r() < 0.5 ? -1 : 1) * W * 0.03, hy = H * 0.24;   // cantonada de dalt de la cistella
+  const left = hx - hw / 2;
+  const mkLayer = (cls, html, z) => { const e = document.createElement('div'); e.className = `mprop hoop-layer ${cls}`; e.innerHTML = html; Object.assign(e.style, { left: `${left}px`, top: `${hy}px`, width: `${hw}px`, zIndex: z }); stage.appendChild(e); return e; };
+  const back = mkLayer('hoop-back', hoopBack(), 1);
+  const ball = document.createElement('div'); ball.className = 'mprop ball2'; ball.innerHTML = BALL; stage.appendChild(ball);
+  const front = mkLayer('hoop-front', hoopFront(), 3);
+  const net = front.querySelector('.net');
+  net.style.transformOrigin = `${RIM.cx}px ${RIM.cy}px`; net.style.transformBox = 'view-box';
+
+  // posició del cèrcol a la pantalla
+  const rimX = left + RIM.cx * s, rimY = hy + RIM.cy * s;
+  const ballD = RIM.rx * 2 * s * 0.78;
+  ball.style.width = ball.style.height = `${ballD}px`;
+  // sortida: mans de l'ós
+  const side = hx < W / 2 ? 1 : -1;
+  const x0 = W / 2 + side * W * 0.07, y0 = H * 0.66;
+  const g = H * 1.45;                                   // gravetat (px/s²)
+  const apex = rimY - H * (0.12 + r() * 0.05);         // altura màxima per sobre del cèrcol
+  const vy = -Math.sqrt(2 * g * (y0 - apex));
+  const tRim = (-vy + Math.sqrt(vy * vy - 2 * g * (y0 - rimY))) / g;
+  const vx = (rimX - x0) / tRim;
+  const tEnd = tRim + 0.42;
+  const frames = [], N = 40;
+  const spin = (side > 0 ? -1 : 1) * 540;
+  for (let i = 0; i <= N; i++) {
+    const t = (tEnd * i) / N;
+    let x = x0 + vx * t, y = y0 + vy * t + 0.5 * g * t * t;
+    if (t > tRim) x = rimX + (x - rimX) * 0.15;       // dins la xarxa cau gairebé recta
+    const depth = 1.25 - 0.35 * Math.min(1, t / tRim); // s'allunya: es fa una mica més petita
+    frames.push({ transform: `translate(${(x - ballD / 2).toFixed(1)}px, ${(y - ballD / 2).toFixed(1)}px) rotate(${(spin * t / tEnd).toFixed(0)}deg) scale(${depth.toFixed(3)})`, offset: i / N });
+  }
+  const showIn = [{ opacity: 0, transform: 'translateY(-30%) scale(.85)' }, { opacity: 1, transform: 'none' }];
+  back.animate(showIn, { delay: t0 - 250, duration: 320, fill: 'both', easing: 'cubic-bezier(.2,1.3,.4,1)' });
+  front.animate(showIn, { delay: t0 - 250, duration: 320, fill: 'both', easing: 'cubic-bezier(.2,1.3,.4,1)' });
+  ball.animate(frames, { delay: t0 + 300, duration: tEnd * 1000, fill: 'both', easing: 'linear' });
+  ball.animate([{ opacity: 0 }, { opacity: 1, offset: .05 }, { opacity: 1, offset: .85 }, { opacity: 0 }], { delay: t0 + 300, duration: tEnd * 1000 + 150, fill: 'both' });
+  const swishAt = t0 + 300 + tRim * 1000;
+  net.animate([{ transform: 'scaleY(1) skewX(0)' }, { transform: 'scaleY(1.28) skewX(4deg)', offset: .3 }, { transform: 'scaleY(.92) skewX(-3deg)', offset: .6 }, { transform: 'scaleY(1.05)', offset: .8 }, { transform: 'scaleY(1) skewX(0)' }], { delay: swishAt, duration: 650, easing: 'ease-out' });
+  const sw = document.createElement('div'); sw.className = 'mprop swish2'; sw.textContent = 'SWISH!';
+  Object.assign(sw.style, { left: `${rimX + side * hw * 0.75}px`, top: `${rimY}px` }); stage.appendChild(sw);
+  sw.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.4) rotate(-10deg)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1.15) rotate(4deg)', offset: .35 }, { opacity: 0, transform: 'translate(-50%,-90%) scale(1)' }], { delay: swishAt, duration: 900, fill: 'both' });
+  const hide = [{ opacity: 1 }, { opacity: 0 }];
+  [back, front].forEach((e) => e.animate(hide, { delay: swishAt + 900, duration: 350, fill: 'forwards' }));
+}
 
 function addProp(stage, prop, { event, r, D, dur, xmas }) {
   const mk = (cls, html, style = {}) => { const e = document.createElement('div'); e.className = `mprop ${cls}`; e.innerHTML = html; Object.assign(e.style, style); stage.appendChild(e); return e; };
   const t0 = D.delay;
   if (prop === 'ball') {
-    const right = r() < 0.5;
-    const hoop = mk('hoop', HOOP, { left: right ? '78%' : '22%' });
-    hoop.animate([{ transform: 'translate(-50%, -120%)', opacity: 0 }, { transform: 'translate(-50%, 0)', opacity: 1 }], { delay: t0 - 200, duration: 350, fill: 'both', easing: 'cubic-bezier(.2,1.4,.4,1)' });
-    hoop.animate([{ opacity: 1 }, { opacity: 0 }], { delay: dur - 420, duration: 300, fill: 'forwards' });
-    const ball = mk('ball', BALL);
-    const dx = right ? 28 : -28;
-    ball.animate([
-      { transform: 'translate(-50%, 0) rotate(0) scale(1)', left: '50%', bottom: '38%' },
-      { transform: `translate(-50%, 0) rotate(${right ? 360 : -360}deg) scale(.9)`, left: `${50 + dx * 0.55}%`, bottom: '96%', offset: .55 },
-      { transform: `translate(-50%, 0) rotate(${right ? 540 : -540}deg) scale(.75)`, left: `${50 + dx}%`, bottom: '74%', offset: .82 },
-      { transform: `translate(-50%, 0) rotate(${right ? 600 : -600}deg) scale(.7)`, left: `${50 + dx}%`, bottom: '60%' },
-    ], { delay: t0 + 150, duration: 1100, fill: 'both', easing: 'cubic-bezier(.3,.1,.6,1)' });
-    ball.animate([{ opacity: 1 }, { opacity: 0 }], { delay: t0 + 1350, duration: 250, fill: 'forwards' });
-    const sw = mk('swish', 'SWISH!', { left: `${50 + dx}%` });
-    sw.animate([{ opacity: 0, transform: 'translate(-50%,0) scale(.5)' }, { opacity: 1, transform: 'translate(-50%,0) scale(1.1)' }, { opacity: 0, transform: 'translate(-50%,-30%) scale(1)' }], { delay: t0 + 1150, duration: 700, fill: 'both' });
+    stage.classList.add('text-low');
+    shotProp(stage, t0, r);
   } else if (prop === 'snow') {
     const right = r() < 0.5;
     const sb = mk('snowball', '');

@@ -3,7 +3,7 @@
    Es carrega en segon pla; mentre no està llest (o si el mòbil
    no pot fer 3D) el marcador fa servir l'ós 2D.
    ============================================================ */
-const MODEL_URL = 'assets/mascota.glb?v=14';
+const MODEL_URL = 'assets/mascota.glb?v=16';
 
 let THREE = null;
 let state = 'idle';            // idle | loading | ready | failed
@@ -71,8 +71,8 @@ function setup(gltf) {
   scene.add(sh);
 
   camera = new THREE.PerspectiveCamera(28, 600 / 700, 0.01, 50);
-  camera.position.set(0, 0.52, 2.35);
-  camera.lookAt(0, 0.46, 0);
+  camera.position.set(0, 0.55, 2.75);
+  camera.lookAt(0, 0.5, 0);
 
   mixer = new THREE.AnimationMixer(model);
   for (const c of gltf.animations) clips[c.name] = c;
@@ -114,7 +114,7 @@ export function play(host, spec, ms, r = Math.random) {
   action.setLoop(THREE.LoopRepeat, Infinity);
   action.time = Math.min(from, Math.max(0, clip.duration - 0.05));
   action.play();
-  if (hat) hat.visible = document.body.classList.contains('xmas');
+  if (hat) hat.visible = false;   // sense gorro: quedava tallat
 
   host.appendChild(renderer.domElement);
   const size = () => {
