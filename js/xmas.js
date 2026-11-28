@@ -1,6 +1,6 @@
 /* Tema de Nadal: s'activa sol de l'1 de desembre al 7 de gener.
    A l'entorn de proves sempre és actiu (per poder-lo revisar). ?tema=nadal / ?tema=normal ho forcen. */
-import { ENV } from './config.js?v=16';
+import { ENV } from './config.js?v=17';
 
 export function isXmas(now = new Date()) {
   const q = new URLSearchParams(location.search).get('tema');

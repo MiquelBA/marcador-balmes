@@ -1,0 +1,91 @@
+/* =========================================================
+   LA PISSARRA DEL PAU
+   ========================================================= */
+.game-page { min-height: 100dvh; display: flex; flex-direction: column; }
+.game-page .page-head { flex: none; }
+.gp-screen { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 12px max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); position: relative; z-index: 1; }
+.gp-screen.hidden { display: none; }
+
+/* Inici */
+.gp-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; max-width: 980px; width: 100%; margin: 0 auto; align-items: start; }
+@media (max-width: 720px) and (orientation: portrait) { .gp-intro { grid-template-columns: 1fr; } }
+.gp-intro-card, .gp-over-card, .gp-mini-rank {
+  background: #FBFCFE; color: var(--navy); border-radius: 22px; padding: 18px 20px;
+  box-shadow: 0 0 0 8px #C9CED8, 0 0 0 10px #8E95A3, 0 18px 40px rgba(0,0,0,.45);
+  background-image: radial-gradient(ellipse at 20% 15%, rgba(36,87,197,.05), transparent 40%), radial-gradient(ellipse at 80% 80%, rgba(214,44,58,.04), transparent 45%);
+}
+.gp-mini-rank { box-shadow: 0 10px 30px rgba(0,0,0,.35); background: var(--panel); color: #fff; background-image: none; border: 1px solid var(--line); }
+.gp-logo { font-size: 2.2rem; line-height: 1; }
+.gp-intro-card h2, .gp-over-card h2 { font-family: 'Permanent Marker', var(--font); font-weight: 400; font-size: clamp(1.6rem, 6dvh, 2.4rem); margin: .1em 0; color: #2457C5; transform: rotate(-1.5deg); }
+.gp-lead { font-family: var(--font-body); color: #3b4260; margin: 0 0 .6em; }
+.gp-how { margin: 0 0 12px; padding-left: 1.3em; font-family: var(--font-body); line-height: 1.5; color: #2a2f45; font-size: .95rem; }
+.gp-how b { color: #D62C3A; }
+.gp-who .field > span { color: #5a6180; }
+.gp-who .input { background: #fff; color: var(--navy); border-color: #CBD2E0; }
+.gp-who .input:focus { border-color: #2457C5; }
+.gp-me { font-family: var(--font-body); margin: 4px 0 12px; color: #2a2f45; }
+.gp-link { color: #2457C5; text-decoration: underline; font-weight: 700; padding: 0 4px; }
+.gp-play { font-size: 1.15rem; padding: .9em; }
+.gp-play[disabled] { opacity: .5; }
+
+/* Rànquing */
+.gp-row { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; font-family: var(--font); }
+.gp-row + .gp-row { margin-top: 4px; }
+.gp-row.me { background: rgba(131,187,38,.18); outline: 2px solid var(--green); }
+.gp-medal { font-size: 1.3rem; text-align: center; }
+.gp-pos { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--panel-2); font-size: .8rem; font-weight: 800; }
+.gp-nick { font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gp-nick small, .gp-sc small { display: block; font-weight: 600; font-size: .72rem; color: var(--muted); }
+.gp-sc { text-align: right; font-weight: 900; font-size: 1.2rem; color: var(--green-2); font-variant-numeric: tabular-nums; }
+.gp-rank-card { width: min(560px, 100%); max-height: 88dvh; display: flex; flex-direction: column; }
+.gp-rank-list { overflow-y: auto; min-height: 120px; }
+
+/* Joc */
+.gp-hud { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; max-width: 1100px; width: 100%; margin: 0 auto 10px; font-family: var(--font); }
+.gp-stat { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px; text-align: center; min-width: 64px; }
+.gp-stat small { display: block; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+.gp-stat b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.gp-msg { text-align: center; font-weight: 800; font-size: clamp(.85rem, 3.6dvh, 1.15rem); }
+.gp-msg small { color: var(--muted); font-weight: 700; }
+.gp-lives { font-size: 1.15rem; letter-spacing: 2px; }
+
+.gp-board {
+  position: relative; flex: 1; min-height: 0; width: 100%; max-width: 1100px; margin: 0 auto;
+  aspect-ratio: 1000 / 620; max-height: 100%;
+  background: #FAFBFD; border-radius: 14px;
+  box-shadow: 0 0 0 7px #CDD2DB, 0 0 0 9px #8E95A3, inset 0 0 40px rgba(30,40,80,.08), 0 18px 40px rgba(0,0,0,.45);
+  background-image:
+    radial-gradient(ellipse at 22% 30%, rgba(36,87,197,.06), transparent 35%),
+    radial-gradient(ellipse at 75% 70%, rgba(36,87,197,.05), transparent 40%),
+    linear-gradient(115deg, transparent 40%, rgba(255,255,255,.7) 50%, transparent 60%);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+.gp-board { flex: none; height: auto; max-height: none; width: min(100%, calc((100dvh - 150px) * 1000 / 620)); }
+.gp-court, .gp-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.gp-shirts { position: absolute; inset: 0; }
+.gp-shirt {
+  position: absolute; width: clamp(54px, 10.5%, 112px); aspect-ratio: 100 / 112; transform: translate(-50%, -50%);
+  padding: 0; background: none; border: 0; cursor: pointer; filter: drop-shadow(0 4px 4px rgba(0,0,0,.25));
+}
+.gp-shirt svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.gp-shirt:active { transform: translate(-50%, -50%) scale(.94); }
+.gp-shirt.pulse { animation: gpPulse .45s ease-out; }
+.gp-shirt.ok { animation: gpOk .5s ease-out; }
+.gp-shirt.bad { animation: gpBad .6s ease-in-out; }
+.gp-shirt.hint::after { content: ''; position: absolute; inset: -10%; border: 4px dashed #D62C3A; border-radius: 50%; animation: gpPulse .8s ease-in-out infinite; }
+.gp-shirt.done { filter: drop-shadow(0 0 0 #2E9B3E) drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+@keyframes gpPulse { 0% { transform: translate(-50%, -50%) scale(1); } 40% { transform: translate(-50%, -50%) scale(1.18); } 100% { transform: translate(-50%, -50%) scale(1); } }
+@keyframes gpOk { 0% { transform: translate(-50%, -50%) scale(1); filter: drop-shadow(0 0 0 #2E9B3E); } 40% { transform: translate(-50%, -50%) scale(1.15); filter: drop-shadow(0 0 14px #2E9B3E); } 100% { transform: translate(-50%, -50%) scale(1); } }
+@keyframes gpBad { 0%, 100% { transform: translate(-50%, -50%); } 20%, 60% { transform: translate(-58%, -50%) rotate(-6deg); filter: drop-shadow(0 0 12px #D62C3A); } 40%, 80% { transform: translate(-42%, -50%) rotate(6deg); } }
+.gp-ball { position: absolute; left: 0; top: 0; font-size: clamp(1.3rem, 5dvh, 2rem); pointer-events: none; z-index: 3; filter: drop-shadow(0 3px 3px rgba(0,0,0,.35)); }
+.gp-ball.hidden { display: none; }
+.gp-pop { position: absolute; left: 50%; top: 40%; font-family: 'Permanent Marker', var(--font); font-size: clamp(2rem, 12dvh, 4.5rem); color: #2E9B3E; pointer-events: none; z-index: 4; text-shadow: 0 3px 0 #fff; }
+
+/* Final */
+.gp-over { display: grid; place-items: center; flex: 1; }
+.gp-over-card { text-align: center; max-width: 520px; width: 100%; }
+.gp-final b { font-family: var(--font); font-weight: 900; font-size: clamp(3rem, 18dvh, 6rem); color: #2E9B3E; line-height: 1; }
+.gp-final span { display: block; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #5a6180; font-size: .8rem; }
+.gp-over-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+.gp-over-card .btn.secondary, .gp-intro-card .btn.secondary { color: var(--navy); background: #EEF1F7; border-color: #CBD2E0; }

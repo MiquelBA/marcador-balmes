@@ -7,9 +7,9 @@
    - L'"atzar" surt del resultat del partit: tots els pares veuen la mateixa animació.
    ============================================================ */
 
-import * as B3 from './bear3d.js?v=16';
+import * as B3 from './bear3d.js?v=17';
 
-const SVG_URL = 'assets/mascota.svg?v=16';
+const SVG_URL = 'assets/mascota.svg?v=17';
 let svgText = null;
 const svgReady = fetch(SVG_URL).then((r) => r.text()).then((t) => { svgText = t; }).catch(() => {});
 
