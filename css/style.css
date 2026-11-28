@@ -638,3 +638,8 @@ body.xmas .rx-text .rx-card { border-color: #D62C3A; }
 .rx-emoji { font-size: clamp(2.6rem, 20dvh, 7rem); line-height: 1.05; animation: rxwiggle .5s ease-in-out .5s 3 alternate; }
 @keyframes rxwiggle { from { transform: rotate(-12deg) scale(1); } to { transform: rotate(12deg) scale(1.12); } }
 .rx-text .rx-text { font-family: var(--font); font-weight: 900; font-size: clamp(1.6rem, 11dvh, 4.4rem); line-height: 1.05; letter-spacing: .01em; }
+
+/* Ós 3D */
+.bear3d { position: relative; width: 100%; aspect-ratio: 600 / 700; }
+.bear3d canvas { width: 100% !important; height: 100% !important; display: block; }
+.fx-bear3d { width: min(26dvh, 22vw); margin: calc(-1 * min(15dvh, 12vw)) auto -1dvh; }

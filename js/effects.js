@@ -1,5 +1,5 @@
 import { esc, outcome } from './common.js?v=12';
-import { bearElement } from './mascot.js?v=12';
+import { finalBear } from './mascot.js?v=12';
 import { XMAS_COLORS } from './xmas.js?v=12';
 
 const BASE_COLORS = ['#83BB26', '#A6D84B', '#1F3685', '#5076BB', '#FFFFFF'];
@@ -37,10 +37,10 @@ export function showFinalEffect(m, teamName = 'Escola Pia Balmes') {
       <div class="fx-sub">${conf.sub}</div>
       <button class="fx-close">Tancar</button>
     </div>`;
-  const bear = bearElement(res === 'win' ? 'joy' : res === 'tie' ? 'wink' : 'happy', `fx-bear ${res === 'win' ? 'loop-jump' : 'loop-hug'}`);
-  if (bear.innerHTML) { el.querySelector('.fx-bear-slot').appendChild(bear); el.querySelector('.fx-emoji').classList.add('small'); }
   document.body.appendChild(el);
-  const close = () => { el.classList.add('out'); setTimeout(() => el.remove(), 400); stop = true; };
+  const stopBear = finalBear(el.querySelector('.fx-bear-slot'), res);
+  if (el.querySelector('.fx-bear-slot').children.length) el.querySelector('.fx-emoji').classList.add('small');
+  const close = () => { el.classList.add('out'); stopBear(); setTimeout(() => el.remove(), 400); stop = true; };
   el.querySelector('.fx-close').addEventListener('click', close);
   el.querySelector('.fx-bg').addEventListener('click', close);
   let stop = false;

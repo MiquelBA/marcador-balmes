@@ -7,6 +7,8 @@
    - L'"atzar" surt del resultat del partit: tots els pares veuen la mateixa animació.
    ============================================================ */
 
+import * as B3 from './bear3d.js?v=12';
+
 const SVG_URL = 'assets/mascota.svg?v=12';
 let svgText = null;
 const svgReady = fetch(SVG_URL).then((r) => r.text()).then((t) => { svgText = t; }).catch(() => {});
@@ -65,6 +67,44 @@ const EVENTS = {
   rivalStreak: { size: 'm', prio: 3, dur: 3000, expr: ['cheer', 'happy'], acts: ['clap', 'pump', 'wave', 'armsUp'], props: ['hearts', 'none', 'stars'] },
   nervous:     { size: 'm', prio: 3, dur: 3400, expr: ['nervous'], acts: ['shake', 'nails', 'peek', 'sweat'], props: ['sweat', 'none'] },
 };
+/* Animacions de l'ós 3D per a cada situació (es tria una a l'atzar) */
+const CLIPS3D = {
+  ft: [{ clip: 'jump' }, { clip: 'clap', from: 'rand' }, { clip: 'heart_pose' }, { clip: 'wave_goodbye_02', from: 'rand' }, { clip: 'laugh_01' }],
+  two: [{ clip: 'basketball_shot' }, { clip: 'crossover_dribble', from: 'rand' }, { clip: 'dance_05' }, { clip: 'jump', speed: 1.1 }, { clip: 'laugh_01' }, { clip: 'clap', from: 'rand' }],
+  three: [{ clip: 'flip', speed: 1.3 }, { clip: 'basketball_shot', speed: 1.15 }, { clip: 'cheer', from: 'rand' }, { clip: 'dance_04', from: 'rand' }],
+  tie: [{ clip: 'cheer', from: 'rand' }, { clip: 'clap', from: 'rand' }, { clip: 'dance_05' }, { clip: 'laugh_01' }],
+  lead: [{ clip: 'dance_02', from: 'rand' }, { clip: 'dance_03', from: 'rand' }, { clip: 'cheer', from: 'rand' }, { clip: 'heart_pose' }, { clip: 'dance_06', from: 'rand' }],
+  comeback: [{ clip: 'flip', speed: 1.15 }, { clip: 'run', speed: 1.2 }, { clip: 'dance_01', from: 'rand' }, { clip: 'cheer', from: 'rand' }],
+  streak: [{ clip: 'run', speed: 1.25 }, { clip: 'dance_04', from: 'rand' }, { clip: 'dance_06', from: 'rand' }, { clip: 'dance_01', from: 'rand' }, { clip: 'flip', speed: 1.15 }],
+  rivalStreak: [{ clip: 'clap', from: 'rand' }, { clip: 'cheer', from: 'rand' }, { clip: 'wave_goodbye_02', from: 'rand' }],
+  nervous: [{ clip: 'cover_eyes' }, { clip: 'afraid', speed: 0.9 }, { clip: 'look_around', from: 'rand' }, { clip: 'wait', from: 'rand' }],
+  win: [{ clip: 'dance_01', from: 'rand' }, { clip: 'dance_02', from: 'rand' }, { clip: 'cheer', from: 'rand' }, { clip: 'dance_03', from: 'rand' }],
+  loss: [{ clip: 'defeat_02' }, { clip: 'bow' }],
+  tieEnd: [{ clip: 'bow' }, { clip: 'heart_pose' }],
+};
+export const load3D = () => B3.load();
+export const clips3D = () => B3.clipNames();
+
+/* Ós per a l'efecte final: 3D si es pot, si no 2D */
+export function finalBear(slot, result) {
+  if (B3.isReady()) {
+    const host = document.createElement('div');
+    host.className = 'bear3d fx-bear3d';
+    slot.appendChild(host);
+    const list = CLIPS3D[result === 'win' ? 'win' : result === 'loss' ? 'loss' : 'tieEnd'];
+    B3.play(host, list[Math.floor(Math.random() * list.length)], 60000);
+    return () => B3.stop();
+  }
+  const bear = bearElement(result === 'win' ? 'joy' : result === 'tie' ? 'wink' : 'happy', `fx-bear ${result === 'win' ? 'loop-jump' : 'loop-hug'}`);
+  if (bear.innerHTML) slot.appendChild(bear);
+  return () => {};
+}
+
+/* Galeria (mode demo): mostrar una animació concreta */
+export function previewClip(name) {
+  return play('__preview', name);
+}
+
 const ENTRANCES = { s: ['up', 'left', 'right', 'peek'], m: ['up', 'drop', 'left', 'right', 'spin'], l: ['drop', 'up', 'spin', 'left', 'right'] };
 const SIZES = { s: 'min(40dvh, 30vw)', m: 'min(56dvh, 40vw)', l: 'min(74dvh, 54vw)' };
 
@@ -90,11 +130,11 @@ export function bearElement(expr = 'happy', cls = '') {
 let busy = false;
 let pending = null;
 export async function play(event, seed, opts = {}) {
-  if (!EVENTS[event]) return;
+  if (!EVENTS[event] && event !== '__preview') return;
   await svgReady;
   if (!svgText) return;
   if (busy) {
-    if (!pending || EVENTS[event].prio >= EVENTS[pending.event].prio) pending = { event, seed, opts };
+    if (!pending || (EVENTS[event]?.prio ?? 9) >= (EVENTS[pending.event]?.prio ?? 9)) pending = { event, seed, opts };
     return;
   }
   busy = true;
@@ -106,6 +146,9 @@ export async function play(event, seed, opts = {}) {
 
 /* ---------- Una animació ---------- */
 function run(event, seed, { xmas = document.body.classList.contains('xmas') } = {}) {
+  const preview = event === '__preview';
+  const previewClipName = preview ? seed : null;
+  if (preview) { event = 'lead'; seed = Math.random(); }
   const ev = EVENTS[event];
   const r = rng(`${seed}|${event}`);
   const expr = pickFresh(r, event + 'e', ev.expr);
@@ -124,15 +167,25 @@ function run(event, seed, { xmas = document.body.classList.contains('xmas') } = 
   const wrap = document.createElement('div');
   wrap.className = 'mascot';
   wrap.style.setProperty('--mw', SIZES[ev.size]);
-  const bear = bearElement(expr);
+  // Ós 3D si està carregat; si no, l'ós 2D articulat
+  const use3D = B3.isReady() && (preview || !!CLIPS3D[event]);
+  let bear;
+  if (use3D) {
+    bear = document.createElement('div');
+    bear.className = 'bear3d';
+  } else bear = bearElement(expr);
   wrap.appendChild(bear);
   const bubble = document.createElement('div');
   bubble.className = `mascot-text t-${event}`;
-  bubble.textContent = text;
+  bubble.textContent = preview ? previewClipName : text;
   stage.append(wrap, bubble);
   L.appendChild(stage);
 
-  const q = (c) => bear.querySelector(c);
+  if (use3D) {
+    const spec = preview ? { clip: previewClipName, from: 0 } : pickFresh(r, event + '3d', CLIPS3D[event]);
+    requestAnimationFrame(() => B3.play(bear, spec, dur, r));
+  }
+  const q = (c) => (use3D ? null : bear.querySelector(c));
   const parts = { root: q('.b-root'), head: q('.b-head'), armL: q('.b-armL'), armR: q('.b-armR'), footL: q('.b-footL'), footR: q('.b-footR') };
   const anims = [];
   const A = (el, kf, o) => { if (el) anims.push(el.animate(kf, { fill: 'both', ...o })); };
@@ -222,13 +275,13 @@ function run(event, seed, { xmas = document.body.classList.contains('xmas') } = 
       A(parts.head, [{ transform: 'rotate(-4deg)' }, { transform: 'rotate(4deg)' }], loop(null, 440, { direction: 'alternate' }));
       break;
     case 'shake':
-      bear.classList.add('hands-eyes');
+      bear.classList?.add('hands-eyes');
       A(parts.root, [{ transform: 'translateX(-1.2%) rotate(-1.5deg)' }, { transform: 'translateX(1.2%) rotate(1.5deg)' }], loop(null, 70, { direction: 'alternate' }));
       A(parts.armL, [{ transform: 'rotate(0)' }, { transform: 'rotate(150deg)' }], { ...D, duration: 350 });
       A(parts.armR, [{ transform: 'rotate(0)' }, { transform: 'rotate(-150deg)' }], { ...D, duration: 350 });
       break;
     case 'nails':
-      bear.classList.add('hands-mouth');
+      bear.classList?.add('hands-mouth');
       A(q('.b-hands-mouth'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-1.5%)' }], loop(null, 120, { direction: 'alternate' }));
       {
         const n = Math.max(4, Math.round(D.duration / 120));
@@ -239,7 +292,7 @@ function run(event, seed, { xmas = document.body.classList.contains('xmas') } = 
       A(parts.root, [{ transform: 'translateX(-.6%)' }, { transform: 'translateX(.6%)' }], loop(null, 90, { direction: 'alternate' }));
       break;
     case 'peek':
-      bear.classList.add('hands-eyes');
+      bear.classList?.add('hands-eyes');
       A(q('.b-hands-eyes'), [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .7 }, { opacity: 0 }], loop(null, 1400));
       A(parts.root, [{ transform: 'translateY(0)' }, { transform: 'translateY(30%)', offset: .4 }, { transform: 'translateY(30%)', offset: .6 }, { transform: 'translateY(0)' }], loop(null, 1400, { easing: 'ease-in-out' }));
       A(parts.armL, [{ transform: 'rotate(0)' }, { transform: 'rotate(150deg)', offset: .3 }, { transform: 'rotate(150deg)', offset: .7 }, { transform: 'rotate(0)' }], loop(null, 1400));
@@ -265,7 +318,7 @@ function run(event, seed, { xmas = document.body.classList.contains('xmas') } = 
   A(bubble, [{ opacity: 1 }, { opacity: 0, transform: 'translate(-50%, -40%) scale(.8)' }], { delay: dur - 380, duration: 300, fill: 'forwards' });
   if (ev.size === 'l') A(stage, [{ backgroundColor: 'rgba(3,3,42,0)' }, { backgroundColor: 'rgba(3,3,42,.45)', offset: .15 }, { backgroundColor: 'rgba(3,3,42,.45)', offset: .85 }, { backgroundColor: 'rgba(3,3,42,0)' }], { duration: dur });
 
-  return new Promise((res) => setTimeout(() => { stage.remove(); res(); }, dur + 60));
+  return new Promise((res) => setTimeout(() => { if (use3D) B3.stop(); stage.remove(); res(); }, dur + 60));
 }
 
 /* ---------- Objectes ---------- */

@@ -3,7 +3,7 @@ import {
   keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
 } from './common.js?v=12';
 import { showFinalEffect } from './effects.js?v=12';
-import { play as playMascot, createDetector, EVENT_NAMES } from './mascot.js?v=12';
+import { play as playMascot, createDetector, EVENT_NAMES, load3D, clips3D, previewClip } from './mascot.js?v=12';
 import { applyXmas } from './xmas.js?v=12';
 import { showReaction } from './reactions.js?v=12';
 
@@ -161,7 +161,8 @@ async function lastFinishedInfo() {
   try {
     team = await loadTeam();
     if (!team) { document.body.innerHTML = '<div class="empty"><h2>Equip no trobat</h2></div>'; return; }
-    if (DEMO) { startDemo(); return; }
+    if (DEMO) { load3D(); startDemo(); return; }
+    setTimeout(load3D, 1500);
     await syncServerClock();
     await fetchLatest();
     subscribe();
@@ -202,11 +203,18 @@ function startDemo() {
       <div class="demo-row">${Object.entries(EVENT_NAMES).map(([k, v]) => `<button data-ev="${k}">${v}</button>`).join('')}</div>
       <b>Reaccions de l'administrador</b>
       <div class="demo-row"><button data-rx="gif">GIF Mr. Bean</button><button data-rx="text">Missatge</button></div>
+      <b>Ós 3D: totes les animacions</b>
+      <div class="demo-row demo-clips"><span class="rx-hint">Carregant l'ós 3D…</span></div>
       <b>Final de partit</b>
       <div class="demo-row"><button data-fin="win">Guanyem</button><button data-fin="loss">Perdem</button><button data-fin="tie">Empat</button></div>
     </div>`;
   document.body.appendChild(panel);
   panel.querySelector('.demo-toggle').onclick = () => panel.classList.toggle('open');
+  load3D().then((ok) => {
+    panel.querySelector('.demo-clips').innerHTML = ok
+      ? clips3D().map((c) => `<button data-clip="${c}">${c}</button>`).join('')
+      : '<span class="rx-hint">Aquest dispositiu no pot mostrar el 3D: es fa servir l\'ós 2D.</span>';
+  });
   panel.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.classList.contains('demo-toggle')) return;
     const a = b.dataset.a;
@@ -216,6 +224,7 @@ function startDemo() {
     if (a === 'reset') { detector.reset(); setMatch({ ...base, clock_updated_at: new Date().toISOString() }, { silent: true }); }
     if (b.dataset.rx === 'gif') showReaction({ kind: 'gif', url: 'https://media.giphy.com/media/kfRlTZDvhLCPvOEey8/200.webp' });
     if (b.dataset.rx === 'text') showReaction({ kind: 'text', text: '🛡️ DEFENSA!' });
+    if (b.dataset.clip) previewClip(b.dataset.clip);
     if (b.dataset.ev) playMascot(b.dataset.ev, Math.random() * 1e9);
     if (b.dataset.fin) {
       const f = { win: [42, 38], loss: [36, 40], tie: [40, 40] }[b.dataset.fin];
