@@ -38,7 +38,7 @@ function drawCourt() {
 }
 
 /* ---------- Samarretes ---------- */
-const SLOTS = [[14, 24], [36, 30], [64, 30], [86, 24], [22, 56], [50, 52], [78, 56], [12, 84], [36, 84], [64, 84], [88, 84]];
+const SLOTS = [[14, 24], [36, 27], [64, 27], [86, 24], [10, 54], [30, 52], [50, 54], [70, 52], [90, 54], [10, 84], [30, 84], [50, 84], [70, 84], [90, 84]];
 function shirtSVG(p) {
   return `<svg viewBox="0 0 100 112" aria-hidden="true">
     <path d="M30,8 L42,4 Q50,13 58,4 L70,8 L93,22 L83,43 L74,38 L74,106 L26,106 L26,38 L17,43 L7,22 Z" fill="#16214D" stroke="#0A0F2A" stroke-width="2.5" stroke-linejoin="round"/>
@@ -253,7 +253,7 @@ function paintWho() {
     w.innerHTML = `<div class="gp-me">Jugues com a <b>${esc(player.nickname)}</b> <button class="gp-link" id="changeMe">canviar</button></div>`;
     $('changeMe').onclick = () => { if (confirm('Vols jugar amb un altre sobrenom? Les puntuacions d\'aquest es queden al rànquing.')) { store.del(); player = null; paintWho(); } };
   } else {
-    w.innerHTML = `<label class="field"><span>El teu sobrenom per al rànquing</span><input id="nick" class="input" maxlength="20" placeholder="Ex: Pare de la Júlia, Iaia Rosa…" autocomplete="nickname"></label>
+    w.innerHTML = `<label class="field"><span>El teu sobrenom per al rànquing</span><input id="nick" class="input" maxlength="20" autocomplete="nickname"></label>
       <label class="field"><span>Família de… (opcional)</span><select id="fam" class="input"><option value="">—</option>${roster.map((p) => `<option>${esc(p.name)}</option>`).join('')}</select></label>`;
   }
 }
