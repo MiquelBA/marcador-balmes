@@ -436,6 +436,9 @@ $('rank').addEventListener('click', (e) => { if (e.target === $('rank')) $('rank
 $('rankBtn').onclick = () => openRank();
 $('overRankBtn').onclick = () => openRank();
 $('playBtn').onclick = startGame;
+$('helpBtn').onclick = () => $('help').classList.remove('hidden');
+$('helpClose').onclick = () => $('help').classList.add('hidden');
+$('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help').classList.add('hidden'); });
 $('againBtn').onclick = startGame;
 $('tray').addEventListener('pointerdown', (e) => { const b = e.target.closest('.pl-patch'); if (b) { e.preventDefault(); SND.init(); tapPatch(b); } });
 $('soundBtn').onclick = () => { SND.on = !SND.on; localStorage.setItem('mb_crush_sound', SND.on ? 'on' : 'off'); SND.init(); paintSound(); if (SND.on) SND.steam(); };

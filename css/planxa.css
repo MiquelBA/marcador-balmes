@@ -81,3 +81,11 @@
   .pl-patch { max-width: 104px; max-height: 104px; font-size: clamp(1.8rem, 9.5vw, 2.7rem); }
   .pl-msg { font-size: clamp(1.15rem, 5.4vw, 1.5rem); }
 }
+
+.gp-intro-card { position: relative; }
+.pl-help { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; font-family: 'Bungee', var(--font); font-size: 1.2rem; color: #fff; background: #2457C5; box-shadow: 0 3px 0 #1F3685, 0 4px 10px rgba(0,0,0,.3); }
+.pl-help:active { transform: translateY(2px); }
+.pl-story { font-size: 1.05rem; line-height: 1.5; }
+.pl-helpbody { font-family: var(--font-body); line-height: 1.45; overflow-y: auto; }
+.pl-helpbody p { margin: 0 0 10px; }
+.pl-helpbody b { color: var(--green-2); }
