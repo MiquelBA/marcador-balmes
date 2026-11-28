@@ -1,5 +1,14 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
-import { SUPABASE_URL, SUPABASE_KEY, DEFAULT_TEAM, SCHOOL } from './config.js?v=8';
+import { SUPABASE_URL, SUPABASE_KEY, DEFAULT_TEAM, SCHOOL, ENV } from './config.js?v=9';
+
+/* Distintiu visible a l'entorn de proves, perquè ningú el confongui amb el de veritat */
+if (ENV === 'proves') {
+  document.title = '🧪 ' + document.title;
+  const tag = document.createElement('div');
+  tag.className = 'env-tag';
+  tag.textContent = '🧪 ENTORN DE PROVES';
+  (document.body ? Promise.resolve() : new Promise((r) => addEventListener('DOMContentLoaded', r))).then(() => document.body.appendChild(tag));
+}
 
 export const sb = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: false },

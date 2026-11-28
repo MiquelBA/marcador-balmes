@@ -46,3 +46,18 @@ I comparteix els enllaços amb `?equip=infantil-a` (per exemple `https://piabalm
 update public.team_secrets set pin_hash = extensions.crypt('NOU_PIN', extensions.gen_salt('bf'))
 where team_id = (select id from public.teams where slug = 'balmes');
 ```
+
+## Entorn de proves
+
+Tot canvi es prova primer abans de passar a producció.
+
+| | Proves | Producció |
+|---|---|---|
+| Codi | branca `proves` | branca `main` |
+| Web | https://miquelba.github.io/marcador-balmes-proves/ | https://piabalmes.com |
+| Dades | equip `proves` (separat) | equip `balmes` |
+
+- L'entorn es detecta sol per l'adreça (`js/config.js`): la web de proves fa servir l'equip `proves` i mostra el distintiu «🧪 ENTORN DE PROVES».
+- Publicar a proves: `scripts/deploy-proves.sh` (copia la branca `proves` al repositori `marcador-balmes-proves`, sense el `CNAME`).
+- Passar a producció: un cop validat, fusionar `proves` a `main`.
+- Canvis a la base de dades: sempre additius (columnes o taules noves), perquè producció continuï funcionant.

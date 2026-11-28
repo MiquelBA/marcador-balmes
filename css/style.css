@@ -448,3 +448,10 @@ a { color: var(--green-2); }
 .a2hs { font-size: .9rem; }
 .a2hs h3 { font-size: 1.05rem; }
 @media (orientation: landscape) and (max-height: 500px) { .a2hs { width: min(680px, 100%); } .a2hs p, .a2hs li { margin-bottom: .3em; } }
+
+/* Distintiu de l'entorn de proves */
+.env-tag {
+  position: fixed; top: max(4px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 200;
+  pointer-events: none; background: #F5B82E; color: #060645; font-family: var(--font); font-weight: 900;
+  font-size: 11px; letter-spacing: .12em; padding: 3px 10px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.35);
+}
