@@ -1,10 +1,11 @@
 import {
   sb, loadTeam, syncServerClock, serverNow, remainingMs, fmtClock, ordinal, fmtDate, esc, sides,
-  unlockAudio, playSound, keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
-} from './common.js?v=11';
-import { showFinalEffect } from './effects.js?v=11';
-import { play as playMascot, createDetector, EVENT_NAMES } from './mascot.js?v=11';
-import { applyXmas } from './xmas.js?v=11';
+  keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
+} from './common.js?v=12';
+import { showFinalEffect } from './effects.js?v=12';
+import { play as playMascot, createDetector, EVENT_NAMES } from './mascot.js?v=12';
+import { applyXmas } from './xmas.js?v=12';
+import { showReaction } from './reactions.js?v=12';
 
 applyXmas();
 const detector = createDetector();
@@ -14,36 +15,16 @@ const $ = (id) => document.getElementById(id);
 document.addEventListener('click', (e) => { if (e.target.closest('[data-portrait-ok]')) document.body.classList.add('portrait-ok'); });
 let team = null;
 let match = null;
-let soundOn = false;
 let lastClockText = '';
 
 /* ---------- Inici ---------- */
-$('startSound').addEventListener('click', () => enter(true));
-$('startMute').addEventListener('click', () => enter(false));
-$('soundBtn').addEventListener('click', () => {
-  soundOn = !soundOn;
-  if (soundOn) { unlockAudio(); playSound('whistle'); }
-  updateSoundBtn();
-  toast(soundOn ? 'So activat 🔊' : 'So desactivat 🔇');
-});
+$('startBtn').addEventListener('click', enter);
 setupFullscreenButton($('fsBtn'));
-updateSoundBtn();
 
-function enter(withSound) {
-  soundOn = withSound;
-  if (withSound) unlockAudio();
-  updateSoundBtn();
+function enter() {
   $('start').classList.add('hidden');
   keepAwake();
   if (matchMedia('(pointer: coarse)').matches) goFullscreen();
-}
-function updateSoundBtn() {
-  const b = $('soundBtn');
-  b.classList.toggle('on', soundOn);
-  b.innerHTML = soundOn
-    ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>So</span>'
-    : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Sense so</span>';
-  b.setAttribute('aria-label', soundOn ? 'Silenciar' : 'Activar el so');
 }
 
 /* ---------- Dades ---------- */
@@ -59,7 +40,7 @@ function setMatch(m, { silent = false } = {}) {
   match = m;
   if (!prev || !m || prev.id !== m.id) detector.reset();
   if (!silent && prev && m && prev.id === m.id) {
-    if (m.sound_seq > prev.sound_seq && m.sound_at && serverNow() - Date.parse(m.sound_at) < 8000) onSound(m.sound);
+    if ((m.reaction_seq || 0) > (prev.reaction_seq || 0) && m.reaction_at && serverNow() - Date.parse(m.reaction_at) < 10000) showReaction(m.reaction);
     if (prev.status === 'live' && m.status === 'finished') setTimeout(() => showFinalEffect(m, team.name), 300);
     else if (m.status === 'live') {
       const ev = detector.onChange(prev, m);
@@ -67,15 +48,6 @@ function setMatch(m, { silent = false } = {}) {
     }
   }
   render(prev);
-}
-
-function onSound(kind) {
-  if (soundOn) playSound(kind);
-  const f = document.createElement('div');
-  f.className = 'sound-flash';
-  f.textContent = kind === 'horn' ? '📢 MEEEC!' : '😗 PIIIIT!';
-  document.body.appendChild(f);
-  setTimeout(() => f.remove(), 1300);
 }
 
 /* ---------- Pintar ---------- */
@@ -228,6 +200,8 @@ function startDemo() {
       <div class="demo-row"><button data-a="last">Últim quart ajustat</button><button data-a="reset">Reiniciar 10–10</button></div>
       <b>Animacions directes</b>
       <div class="demo-row">${Object.entries(EVENT_NAMES).map(([k, v]) => `<button data-ev="${k}">${v}</button>`).join('')}</div>
+      <b>Reaccions de l'administrador</b>
+      <div class="demo-row"><button data-rx="gif">GIF Mr. Bean</button><button data-rx="text">Missatge</button></div>
       <b>Final de partit</b>
       <div class="demo-row"><button data-fin="win">Guanyem</button><button data-fin="loss">Perdem</button><button data-fin="tie">Empat</button></div>
     </div>`;
@@ -240,6 +214,8 @@ function startDemo() {
     if (a === 'them2') add('them', 2); if (a === 'them3') add('them', 3);
     if (a === 'last') setMatch({ ...match, current_period: match.num_periods, score_them: match.score_us + 1, clock_remaining_ms: 100000, clock_updated_at: new Date().toISOString() }, { silent: true });
     if (a === 'reset') { detector.reset(); setMatch({ ...base, clock_updated_at: new Date().toISOString() }, { silent: true }); }
+    if (b.dataset.rx === 'gif') showReaction({ kind: 'gif', url: 'https://media.giphy.com/media/kfRlTZDvhLCPvOEey8/200.webp' });
+    if (b.dataset.rx === 'text') showReaction({ kind: 'text', text: '🛡️ DEFENSA!' });
     if (b.dataset.ev) playMascot(b.dataset.ev, Math.random() * 1e9);
     if (b.dataset.fin) {
       const f = { win: [42, 38], loss: [36, 40], tie: [40, 40] }[b.dataset.fin];

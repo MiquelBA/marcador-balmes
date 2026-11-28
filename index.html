@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js" defer></script>
 </head>
 <body class="court-bg">
@@ -56,7 +56,6 @@
       <div id="quarters" class="quarters"></div>
       <div id="meta" class="meta"></div>
       <div class="board-actions">
-        <button id="soundBtn" class="pill-btn" aria-label="Activar el so"></button>
         <button id="fsBtn" class="pill-btn icon-only" aria-label="Pantalla completa" title="Pantalla completa">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
         </button>
@@ -90,18 +89,17 @@
     </div>
   </div>
 
-  <!-- Capa d'inici: cal un toc per poder reproduir sons -->
+  <!-- Capa d'inici: un toc per entrar (pantalla completa i pantalla sempre encesa) -->
   <div id="start" class="start-overlay">
     <div class="start-card">
       <div class="logo-white"><img src="https://balmes.escolapia.cat/wp-content/uploads/logo-caixa-EP-Balmes-1.png" alt="Escola Pia Balmes" onerror="this.parentNode.style.display='none'"></div>
       <h1>Marcador en directe</h1>
       <div class="team-cat big" data-team-cat>Bàsquet Prealeví Femení</div>
-      <p>Posa el mòbil en horitzontal 📱↔️<br>Sentiràs el xiulet i la botzina quan soni a la pista.</p>
-      <button id="startSound" class="btn block">🔊 Entrar amb so</button>
-      <p style="margin-top:14px"><button id="startMute" class="btn secondary block">Entrar sense so</button></p>
+      <p>Posa el mòbil en horitzontal 📱↔️ i viu el partit en directe.</p>
+      <button id="startBtn" class="btn block">🏀 Entrar al partit</button>
     </div>
   </div>
 
-  <script type="module" src="js/viewer.js?v=11"></script>
+  <script type="module" src="js/viewer.js?v=12"></script>
 </body>
 </html>

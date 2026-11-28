@@ -1,5 +1,5 @@
-import { sb, loadTeam, fmtDate, esc, outcome, ordinal, withTeam } from './common.js?v=11';
-import { applyXmas } from './xmas.js?v=11';
+import { sb, loadTeam, fmtDate, esc, outcome, ordinal, withTeam } from './common.js?v=12';
+import { applyXmas } from './xmas.js?v=12';
 applyXmas({ garland: false });
 
 const $ = (id) => document.getElementById(id);

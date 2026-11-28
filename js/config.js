@@ -17,3 +17,6 @@ export const SCHOOL = {
   logo: 'https://balmes.escolapia.cat/wp-content/uploads/logo-caixa-EP-Balmes-1.png',
   emblem: 'https://balmes.escolapia.cat/wp-content/uploads/cropped-fav-270x270.png',
 };
+
+// Clau de GIPHY (per buscar GIFs des de l'administrador). És una clau pública de navegador.
+export const GIPHY_KEY = 'EHUCqId1gVltDvLyFkDo7ANJMPC8CabB';

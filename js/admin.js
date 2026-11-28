@@ -1,8 +1,9 @@
 import {
   sb, teamSlug, loadTeam, syncServerClock, serverNow, remainingMs, fmtClock, ordinal, fmtDate, esc, sides,
-  unlockAudio, playSound, keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
-} from './common.js?v=11';
-import { showFinalEffect } from './effects.js?v=11';
+  keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
+} from './common.js?v=12';
+import { showFinalEffect } from './effects.js?v=12';
+import { openReactionPanel } from './reactions.js?v=12';
 
 const $ = (id) => document.getElementById(id);
 const PIN_KEY = `mb_pin_${teamSlug}`;
@@ -41,7 +42,6 @@ async function rpc(fn, args) {
 let entered = '';
 $('pinpad').addEventListener('click', async (e) => {
   const b = e.target.closest('button'); if (!b) return;
-  unlockAudio();
   if (b.hasAttribute('data-del')) entered = entered.slice(0, -1);
   else if (entered.length < 4) entered += b.textContent;
   paintDots();
@@ -189,7 +189,7 @@ async function openMatch(id) {
   if (error) { toast('No s\'ha pogut obrir el partit'); return; }
   match = data;
   show('ctrlView');
-  unlockAudio(); keepAwake();
+  keepAwake();
   if (matchMedia('(pointer: coarse)').matches) goFullscreen();
   buildPts();
   render(true);
@@ -276,13 +276,7 @@ async function changePeriod(dir) {
 $('prevPeriod').addEventListener('click', () => changePeriod(-1));
 $('nextPeriod').addEventListener('click', () => changePeriod(1));
 
-async function sound(kind) {
-  if (!match) return;
-  playSound(kind);
-  rpc('admin_sound', { p_match_id: match.id, p_sound: kind }).catch(() => {});
-}
-$('whistleBtn').addEventListener('click', () => sound('whistle'));
-$('hornBtn').addEventListener('click', () => sound('horn'));
+$('reactBtn').addEventListener('click', () => openReactionPanel({ team, teamSlug, rpc, getMatch: () => match }));
 
 $('editBtn').addEventListener('click', () => match && matchForm(match));
 $('finishBtn').addEventListener('click', () => finishFlow());
@@ -294,7 +288,6 @@ async function finishFlow() {
   const ok = await confirmModal('Finalitzar el partit?', `Resultat final: <b>Balmes ${match.score_us} – ${match.score_them} ${esc(match.opponent)}</b>. Es guardarà a l'historial.`, '🏁 Finalitzar');
   if (!ok) return;
   await rpc('admin_finish', { p_match_id: match.id, p_finished: true });
-  playSound('horn');
   const final = { ...match, status: 'finished' };
   showFinalEffect(final, team.name);
   await refresh();
@@ -334,7 +327,7 @@ function tick() {
   $('clock').className = 'clock-box' + (ms <= 0 ? ' zero' : match.clock_running ? ' running' : '');
   const lbl = ms <= 0 ? 'final del quart' : match.clock_running ? 'en marxa' : 'aturat · toca per editar';
   if ($('clockLabel').textContent !== lbl) $('clockLabel').textContent = lbl;
-  // Final automàtic del quart: atura el rellotge i fa sonar la botzina a tothom
+  // Final automàtic del quart: atura el rellotge
   if (match.clock_running && ms <= 0) {
     const key = `${match.id}-${match.current_period}-${match.clock_updated_at}`;
     if (autoEndKey !== key) {
@@ -342,7 +335,6 @@ function tick() {
       match = { ...match, clock_running: false, clock_remaining_ms: 0 };
       render();
       rpc('admin_clock', { p_match_id: match.id, p_action: 'pause' }).then(refresh).catch(() => {});
-      sound('horn');
     }
   }
 }

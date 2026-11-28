@@ -577,3 +577,64 @@ body.xmas .board .team-tag { margin-bottom: 1em; }
 .bear .b-hands { display: none; }
 .bear.hands-eyes .b-hands-eyes, .bear.hands-mouth .b-hands-mouth { display: inline; }
 body.xmas .board .clock-wrap { margin-top: .6dvh; }
+
+/* =========================================================
+   REACCIONS (GIFs i missatges de l'administrador)
+   ========================================================= */
+.react-btn {
+  font-family: var(--font); font-weight: 900; font-size: clamp(.85rem, 4.4dvh, 1.2rem);
+  padding: .6em 1.2em; border-radius: 999px; background: #fff; color: var(--navy);
+  box-shadow: 0 6px 20px rgba(0,0,0,.35); white-space: nowrap;
+}
+.react-btn:active { transform: scale(.95); background: #F5C542; }
+
+/* Panell de l'administrador */
+.rx-sheet { width: min(980px, 100%); height: min(92dvh, 720px); display: flex; flex-direction: column; padding: 14px; }
+.rx-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rx-head h3 { margin: 0; font-size: 1.15rem; }
+.rx-head small { font-weight: 600; color: var(--muted); font-size: .75rem; margin-left: .4em; }
+.rx-x { width: 40px; height: 40px; font-size: 1rem; }
+.rx-tabs { display: flex; gap: 6px; margin: 10px 0; }
+.rx-tabs button { flex: 1; padding: .6em .4em; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); font-family: var(--font); font-weight: 800; font-size: .9rem; }
+.rx-tabs button.on { background: var(--green); color: var(--navy); border-color: var(--green-2); }
+.rx-body { flex: 1; overflow-y: auto; min-height: 0; padding-bottom: 6px; }
+.rx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.rx-tile { position: relative; border-radius: 12px; overflow: hidden; background: rgba(0,0,0,.35); aspect-ratio: 4 / 3; cursor: pointer; border: 2px solid transparent; }
+.rx-tile:active { border-color: var(--green); transform: scale(.97); }
+.rx-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rx-tile span { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 4px; font-size: .7rem; font-weight: 700; font-family: var(--font); background: linear-gradient(transparent, rgba(0,0,0,.75)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rx-star, .rx-del { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; border-radius: 50%; background: rgba(6,6,69,.85); color: #F5C542; font-size: 1.05rem; display: grid; place-items: center; font-style: normal; }
+.rx-del { color: #fff; background: var(--red); }
+.rx-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 10px; }
+.rx-tools .btn { padding: .4em .8em; font-size: .8rem; }
+.rx-hint { color: var(--muted); font-size: .85rem; }
+.rx-search { display: flex; gap: 8px; margin-bottom: 8px; }
+.rx-search .input { flex: 1; }
+.rx-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.rx-chips button { padding: .35em .8em; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); font-size: .8rem; font-weight: 700; }
+.rx-powered { text-align: right; font-size: .7rem; color: var(--muted); margin-top: 8px; font-weight: 700; letter-spacing: .05em; }
+.rx-msgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; margin-bottom: 10px; }
+.rx-msg { position: relative; text-align: left; padding: .8em 1em; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); font-family: var(--font); font-weight: 800; font-size: .95rem; }
+.rx-msg:active { background: var(--green); color: var(--navy); }
+.rx-custom { background: rgba(0,0,0,.2); border-radius: 14px; padding: 10px; }
+.rx-emojis { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.rx-emojis button { width: 40px; height: 40px; border-radius: 10px; font-size: 1.3rem; background: var(--panel); border: 2px solid transparent; }
+.rx-emojis button.on { border-color: var(--green); background: rgba(131,187,38,.15); }
+.rx-row { display: flex; gap: 8px; }
+.rx-row .input { flex: 1; text-transform: uppercase; }
+
+/* Pantalla dels pares */
+.rx-show { position: fixed; inset: 0; z-index: 62; display: grid; place-items: center; padding: 12px; background: rgba(3,3,42,.45); animation: rxbg .3s ease-out; cursor: pointer; }
+.rx-show.out { animation: rxout .35s ease-in forwards; }
+@keyframes rxbg { from { background: rgba(3,3,42,0); } }
+@keyframes rxout { to { opacity: 0; transform: scale(.9); } }
+.rx-card { position: relative; animation: rxpop .55s cubic-bezier(.2,1.5,.4,1); text-align: center; }
+@keyframes rxpop { from { transform: scale(.2) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.06) rotate(2deg); opacity: 1; } }
+.rx-gif .rx-card img { display: block; height: min(62dvh, 70vw); width: auto; max-width: 86vw; object-fit: contain; border-radius: 18px; border: 5px solid #fff; box-shadow: 0 18px 50px rgba(0,0,0,.55); background: #000; transform: rotate(-2deg); }
+.rx-caption { margin-top: -18px; position: relative; display: inline-block; font-family: var(--font); font-weight: 900; font-size: clamp(1.2rem, 7dvh, 2.6rem); padding: .2em .7em; border-radius: 16px; background: var(--green); color: var(--navy); border: 4px solid #fff; transform: rotate(-3deg); }
+.rx-giphy { position: absolute; right: 10px; bottom: 10px; font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #fff; background: rgba(0,0,0,.55); padding: 2px 6px; border-radius: 6px; }
+.rx-text .rx-card { background: #fff; color: var(--navy); border-radius: 26px; padding: clamp(14px, 4dvh, 30px) clamp(24px, 6vw, 60px); border: 6px solid var(--green); box-shadow: 0 18px 50px rgba(0,0,0,.55); max-width: 90vw; }
+body.xmas .rx-text .rx-card { border-color: #D62C3A; }
+.rx-emoji { font-size: clamp(2.6rem, 20dvh, 7rem); line-height: 1.05; animation: rxwiggle .5s ease-in-out .5s 3 alternate; }
+@keyframes rxwiggle { from { transform: rotate(-12deg) scale(1); } to { transform: rotate(12deg) scale(1.12); } }
+.rx-text .rx-text { font-family: var(--font); font-weight: 900; font-size: clamp(1.6rem, 11dvh, 4.4rem); line-height: 1.05; letter-spacing: .01em; }

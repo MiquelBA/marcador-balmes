@@ -7,7 +7,7 @@
    - L'"atzar" surt del resultat del partit: tots els pares veuen la mateixa animació.
    ============================================================ */
 
-const SVG_URL = 'assets/mascota.svg?v=11';
+const SVG_URL = 'assets/mascota.svg?v=12';
 let svgText = null;
 const svgReady = fetch(SVG_URL).then((r) => r.text()).then((t) => { svgText = t; }).catch(() => {});
 
