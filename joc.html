@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20">
-  <link rel="stylesheet" href="css/pissarra.css?v=20">
+  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/pissarra.css?v=21">
 </head>
 <body class="court-bg game-page">
   <header class="page-head">
@@ -34,6 +34,7 @@
           <li><b>Mira</b> com passa la pilota d'una jugadora a l'altra.</li>
           <li><b>Repeteix</b> la jugada tocant les samarretes en el mateix ordre.</li>
           <li>Cada ronda, <b>una passada més</b>. A partir de la 4a, les jugadores <b>canvien de lloc</b>!</li>
+          <li>⏱️ Tens <b>2 minuts</b> de rellotge, que només corre quan et toca a tu. Cada jugada bona suma <b>+10 s</b>.</li>
         </ol>
         <div id="who" class="gp-who"></div>
         <button id="playBtn" class="btn block gp-play">▶ Jugar</button>
@@ -51,6 +52,7 @@
       <div class="gp-stat"><small>Ronda</small><b id="hudRound">1</b></div>
       <div id="hudMsg" class="gp-msg">👀 Mira la jugada</div>
       <div class="gp-stat"><small>Punts</small><b id="hudScore">0</b></div>
+      <div id="hudTimeBox" class="gp-stat gp-time"><small>Temps</small><b id="hudTime">2:00</b></div>
       <div id="hudLives" class="gp-lives" aria-label="Vides">❤️❤️❤️</div>
       <button id="quitBtn" class="gp-quit" aria-label="Sortir del joc">✕ <span>Sortir</span></button>
     </div>
@@ -89,6 +91,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/pissarra.js?v=20"></script>
+  <script type="module" src="js/pissarra.js?v=21"></script>
 </body>
 </html>

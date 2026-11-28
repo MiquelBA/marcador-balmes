@@ -145,8 +145,27 @@ function ballAt(pt) { const ball = $('ball'); ball.classList.remove('hidden'); b
 function flash(s, cls, ms = 450) { s.el.classList.remove(cls); void s.el.offsetWidth; s.el.classList.add(cls); setTimeout(() => s.el.classList.remove(cls), ms); }
 
 /* ---------- Partida ---------- */
-const G = { gen: 0, round: 1, score: 0, lives: 3, seq: [], pos: 0, phase: 'idle', t0: 0, lastTap: 0, roundPts: 0, best: 0 };
+const T_START = 120000, T_BONUS = 10000;
+const G = { gen: 0, time: T_START, tLast: 0, round: 1, score: 0, lives: 3, seq: [], pos: 0, phase: 'idle', t0: 0, lastTap: 0, roundPts: 0, best: 0 };
+function paintTime() {
+  const t = Math.max(0, Math.ceil(G.time / 1000));
+  $('hudTime').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
+  $('hudTimeBox').classList.toggle('low', t <= 10);
+  $('hudTimeBox').classList.toggle('run', G.phase === 'input');
+}
+// El rellotge només corre quan et toca (fase 'input'), no mentre en Pau dibuixa
+setInterval(() => {
+  const now = performance.now(), dt = now - (G.tLast || now); G.tLast = now;
+  if (G.phase !== 'input') return;
+  G.time -= dt; paintTime();
+  if (G.time <= 0) {
+    G.time = 0; G.phase = 'between'; const g = ++G.gen; paintTime();
+    hud('⏰ <b>S\'ha acabat el temps!</b>'); buzz([80, 60, 80]);
+    setTimeout(() => { if (g === G.gen) gameOver('time'); }, 1300);
+  }
+}, 100);
 function hud(msg) {
+  paintTime();
   $('hudRound').textContent = G.round; $('hudScore').textContent = G.score;
   $('hudLives').textContent = '❤️'.repeat(G.lives) + '🤍'.repeat(3 - G.lives);
   if (msg) $('hudMsg').innerHTML = msg;
@@ -217,6 +236,7 @@ async function onTap(s) {
       G.score += G.roundPts + bonus;
       popScore(`+${G.roundPts + bonus}`);
       G.round++;
+      G.time += T_BONUS; popTime();
       hud(['🔥 Molt bé!', '👏 Perfecte!', '💪 Quina memòria!', '⭐ Crack!'][G.round % 4]);
       await sleep(1000); if (g !== G.gen) return;
       prevPt = null;
@@ -235,6 +255,9 @@ async function onTap(s) {
     showRound();
   }
 }
+function popTime() {
+  const box = $('hudTimeBox'); box.classList.remove('plus'); void box.offsetWidth; box.classList.add('plus');
+}
 function popScore(t) {
   const e = document.createElement('div'); e.className = 'gp-pop'; e.textContent = t; $('board').appendChild(e);
   e.animate([{ opacity: 0, transform: 'translate(-50%,0) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,-30%) scale(1.15)', offset: .3 }, { opacity: 0, transform: 'translate(-50%,-120%) scale(1)' }], { duration: 1000, fill: 'forwards' }).finished.then(() => e.remove());
@@ -245,7 +268,7 @@ async function startGame() {
   if (!roster.length) { toast('Encara no hi ha la plantilla de l\'equip'); return; }
   if (!player && !(await register())) return;
   G.gen++;
-  Object.assign(G, { round: 1, score: 0, lives: 3, t0: performance.now() });
+  Object.assign(G, { round: 1, score: 0, lives: 3, time: T_START, t0: performance.now() });
   show('game');
   setLayout();
   drawCourt();
@@ -255,11 +278,12 @@ async function startGame() {
   showRound();
 }
 
-async function gameOver() {
+async function gameOver(why) {
   G.phase = 'over';
   const rounds = G.round - 1;
   $('finalScore').textContent = G.score;
   $('finalInfo').innerHTML = `Has completat <b>${rounds}</b> ${rounds === 1 ? 'ronda' : 'rondes'} · jugada més llarga: <b>${Math.max(0, rounds + 2)}</b> passades`;
+  if (why === 'time') $('finalInfo').innerHTML = '⏰ S\'ha acabat el temps!<br>' + $('finalInfo').innerHTML;
   show('over');
   if (!player || G.score <= 0) return;
   try {
