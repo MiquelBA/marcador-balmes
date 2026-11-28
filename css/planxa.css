@@ -89,3 +89,47 @@
 .pl-helpbody { font-family: var(--font-body); line-height: 1.45; overflow-y: auto; }
 .pl-helpbody p { margin: 0 0 10px; }
 .pl-helpbody b { color: var(--green-2); }
+
+/* ---------- Efectes extra ---------- */
+.pl-shirt { overflow: visible; }
+.pl-heat { position: absolute; left: 10%; right: 10%; top: 18%; bottom: 22%; border-radius: 40%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255,120,40,.85), rgba(229,72,77,.45) 45%, transparent 72%); mix-blend-mode: screen; filter: blur(4px); }
+.pl-shine { position: absolute; top: 15%; bottom: 25%; left: 0; width: 35%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.85), transparent); mix-blend-mode: overlay; }
+.pl-shirt.peeled svg { animation: plPeel .4s ease-in-out infinite alternate; filter: drop-shadow(0 0 10px #FF7A1A); }
+@keyframes plPeel { to { transform: rotate(-6deg) translateY(-3px); } }
+.pl-patch.urgent { outline: 4px solid #FF7A1A; outline-offset: 3px; animation: plUrgent .35s ease-in-out infinite alternate; }
+@keyframes plUrgent { to { transform: scale(1.12) rotate(3deg); box-shadow: 0 0 24px #FF7A1A, 0 5px 0 #9aa6c2; } }
+.pl-falling { position: absolute; z-index: 7; pointer-events: none; font-size: 1.4rem; display: grid; place-items: center; }
+.pl-iron.hot svg path:first-child { fill: #FFB08A; }
+.pl-iron.hot { filter: drop-shadow(0 0 12px #FF5A1A) drop-shadow(0 8px 8px rgba(0,0,0,.45)); }
+.cr-pts.fire { color: #FFD9A0; -webkit-text-stroke: 1.5px #8E1C22; font-size: clamp(1rem, 5vw, 1.45rem); text-shadow: 0 0 14px #FF5A1A; white-space: nowrap; }
+.cr-pts.speed { color: #9FD3FF; -webkit-text-stroke: 1.5px #14398C; white-space: nowrap; }
+.cr-pts.gold { white-space: nowrap; }
+
+/* Mode febre */
+.pl-feverbar { position: absolute; left: 14px; right: 14px; top: 6px; height: 5px; border-radius: 5px; transform-origin: left; transform: scaleX(0);
+  background: linear-gradient(90deg, #FFD34D, #FF7A1A, #E5484D); box-shadow: 0 0 10px #FF7A1A; opacity: 0; transition: opacity .3s; z-index: 2; }
+.pl-stage.fever .pl-feverbar { opacity: 1; }
+.pl-stage.fever {
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(255,110,20,.75), transparent 55%),
+    radial-gradient(ellipse at 50% 0%, #4a1d6b 0%, #2a0b3d 55%, #14051f 100%);
+  box-shadow: 0 0 0 3px #FF7A1A, 0 0 40px rgba(255,110,20,.8), 0 18px 40px rgba(0,0,0,.5), inset 0 -30px 60px rgba(255,90,20,.45);
+  animation: plFever .5s ease-in-out infinite alternate;
+}
+@keyframes plFever { to { box-shadow: 0 0 0 3px #FFD34D, 0 0 60px rgba(255,160,40,.95), 0 18px 40px rgba(0,0,0,.5), inset 0 -40px 80px rgba(255,120,20,.6); } }
+.pl-stage.fever::after { content: '🔥🔥🔥🔥🔥🔥🔥🔥'; position: absolute; left: 0; right: 0; bottom: -6px; text-align: center; font-size: 1.4rem; letter-spacing: 2px; pointer-events: none; animation: plFlames .3s steps(2) infinite; opacity: .85; overflow: hidden; white-space: nowrap; }
+@keyframes plFlames { 50% { transform: translateY(-3px) scaleY(1.1); } }
+/* Pànic: últims 10 segons */
+.pl-stage.panic:not(.fever) { animation: plPanic 1s ease-in-out infinite; }
+@keyframes plPanic { 50% { box-shadow: 0 0 0 3px #E5484D, 0 0 34px rgba(229,72,77,.75), 0 18px 40px rgba(0,0,0,.5), inset 0 0 50px rgba(229,72,77,.35); } }
+.pl-count { position: absolute; left: 50%; top: 50%; font-family: 'Bungee', var(--font); font-size: clamp(5rem, 40vw, 11rem); color: rgba(255,255,255,.9); -webkit-text-stroke: 4px #E5484D; paint-order: stroke fill; text-shadow: 0 0 40px #E5484D; pointer-events: none; z-index: 3; }
+
+/* Medalla final */
+.pl-medal { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 4px 0 8px; font-family: var(--font); font-weight: 800; color: #5a6180; }
+.pl-medal i { font-style: normal; font-size: 3.4rem; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
+.pl-medal.dia i { filter: drop-shadow(0 0 14px #7ad7ff) drop-shadow(0 4px 6px rgba(0,0,0,.3)); }
+.pl-medal.gold span { color: #B07A0A; } .pl-medal.dia span { color: #1c7fb0; } .pl-medal.silver span { color: #6b7280; } .pl-medal.bronze span { color: #9a5b2a; }
+.pl-medal.none { font-size: .85rem; font-weight: 600; }
+#over .cr-fx { position: absolute; inset: 0; pointer-events: none; z-index: 5; }

@@ -13,10 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&family=Permanent+Marker&family=Bungee&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=22">
-  <link rel="stylesheet" href="css/pissarra.css?v=22">
-  <link rel="stylesheet" href="css/crush.css?v=22">
-  <link rel="stylesheet" href="css/planxa.css?v=22">
+  <link rel="stylesheet" href="css/style.css?v=23">
+  <link rel="stylesheet" href="css/pissarra.css?v=23">
+  <link rel="stylesheet" href="css/crush.css?v=23">
+  <link rel="stylesheet" href="css/planxa.css?v=23">
 </head>
 <body class="court-bg game-page">
   <header class="page-head">
@@ -53,6 +53,7 @@
       <button id="quitBtn" class="gp-quit" aria-label="Sortir del joc">✕</button>
     </div>
     <div id="stage" class="pl-stage">
+      <i id="feverBar" class="pl-feverbar"></i>
       <div id="shirts" class="pl-shirts"></div>
       <div id="hudMsg" class="pl-msg">Toca el dorsal de la primera jugadora!</div>
       <div id="tray" class="pl-tray"></div>
@@ -68,6 +69,7 @@
         <div class="gp-logo">🏁</div>
         <h2>Fi de la partida!</h2>
         <div class="gp-final"><b id="finalScore">0</b><span>punts</span></div>
+        <div id="medal" class="pl-medal"></div>
         <p id="finalInfo" class="gp-lead"></p>
         <div class="gp-over-actions">
           <button id="againBtn" class="btn">↻ Tornar a jugar</button>
@@ -104,6 +106,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/planxa.js?v=22"></script>
+  <script type="module" src="js/planxa.js?v=23"></script>
 </body>
 </html>
