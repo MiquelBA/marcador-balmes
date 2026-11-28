@@ -13,10 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&family=Permanent+Marker&family=Bungee&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=24">
-  <link rel="stylesheet" href="css/pissarra.css?v=24">
-  <link rel="stylesheet" href="css/crush.css?v=24">
-  <link rel="stylesheet" href="css/planxa.css?v=24">
+  <link rel="stylesheet" href="css/style.css?v=25">
+  <link rel="stylesheet" href="css/pissarra.css?v=25">
+  <link rel="stylesheet" href="css/crush.css?v=25">
+  <link rel="stylesheet" href="css/planxa.css?v=25">
 </head>
 <body class="court-bg game-page">
   <header class="page-head">
@@ -49,7 +49,6 @@
       <div class="gp-stat"><small>Punts</small><b id="hudScore">0</b></div>
       <div id="hudTimeBox" class="gp-stat gp-time cr-time"><small>Temps</small><b id="hudTime">1:00</b><i id="hudBar"></i></div>
       <div id="hudStreakBox" class="gp-stat pl-streak"><small>Ratxa</small><b id="hudStreak">–</b></div>
-      <button id="soundBtn" class="gp-quit cr-snd" aria-label="So">🔊</button>
       <button id="quitBtn" class="gp-quit" aria-label="Sortir del joc">✕</button>
     </div>
     <div id="stage" class="pl-stage">
@@ -59,6 +58,7 @@
       <div id="tray" class="pl-tray"></div>
       <canvas id="fx" class="cr-fx"></canvas>
       <div id="fxl" class="cr-fxl"></div>
+      <button id="soundBtn" class="pl-mute" aria-label="Activar o silenciar el so">🔊</button>
     </div>
   </section>
 
@@ -106,6 +106,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/planxa.js?v=24"></script>
+  <script type="module" src="js/planxa.js?v=25"></script>
 </body>
 </html>

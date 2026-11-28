@@ -111,7 +111,7 @@ SND.steam = function () { this.noise(0.32, { vol: 0.32, from: 7000, to: 2500, q:
 SND.bad = function () { this.tone(200, 0.16, { type: 'sawtooth', vol: 0.18, slide: 0.6 }); this.tone(150, 0.25, { type: 'square', vol: 0.1, at: 0.1, slide: 0.7 }); };
 SND.team = function (k) { [0, 4, 7, 12].forEach((s, i) => this.tone(523 * Math.pow(2, (s + Math.min(k, 7)) / 12), 0.2, { type: 'triangle', vol: 0.22, at: i * 0.06 })); };
 SND.gold = function () { [0, 7, 12, 19, 24].forEach((s, i) => this.tone(784 * Math.pow(2, s / 12), 0.3, { type: 'sine', vol: 0.16, at: i * 0.05 })); };
-function paintSound() { $('soundBtn').textContent = SND.on ? '🔊' : '🔇'; }
+function paintSound() { $('soundBtn').textContent = SND.on ? '🔊' : '🔇'; $('soundBtn').classList.toggle('off', !SND.on); }
 
 /* ============================================================
    EFECTES (partícules, textos grans)
@@ -668,7 +668,7 @@ $('helpClose').onclick = () => $('help').classList.add('hidden');
 $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help').classList.add('hidden'); });
 $('againBtn').onclick = startGame;
 $('tray').addEventListener('pointerdown', (e) => { const b = e.target.closest('.pl-patch'); if (b) { e.preventDefault(); SND.init(); tapPatch(b); } });
-$('soundBtn').onclick = () => { SND.on = !SND.on; if (!SND.on) SND.el?.pause?.(); localStorage.setItem('mb_crush_sound', SND.on ? 'on' : 'off'); SND.init(); paintSound(); if (SND.on) SND.steam(); };
+$('soundBtn').onclick = () => { SND.on = !SND.on; if (!SND.on) { SND.el?.pause?.(); MUSIC.stop(); } else if (G.phase === 'play') setTimeout(() => MUSIC.start(), 50); localStorage.setItem('mb_crush_sound', SND.on ? 'on' : 'off'); SND.init(); paintSound(); if (SND.on) SND.steam(); };
 $('quitBtn').onclick = () => {
   if (G.phase !== 'play' && G.phase !== 'ready') return;
   if (!confirm('Vols sortir del joc? Aquesta partida no comptarà.')) return;
