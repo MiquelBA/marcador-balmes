@@ -21,24 +21,38 @@ let team = null, roster = [], player = store.get();
 
 /* ---------- Pista dibuixada amb retolador ---------- */
 function drawCourt() {
+  // Es dibuixa en píxels reals de la pissarra perquè no es deformi ni en vertical ni en horitzontal
   const svg = document.querySelector('.gp-court');
-  const blue = '#2457C5';
-  const wob = (d) => `<path d="${d}" fill="none" stroke="${blue}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
+  const { width: W, height: H } = $('board').getBoundingClientRect();
+  if (!W || !H) return;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const u = Math.min(W, H * 1.6), cx = W / 2, by = Math.max(10, H * 0.06), m = Math.max(8, W * 0.03);
+  const lw = u * 0.12, ll = u * 0.27, r3x = Math.min(W / 2 - m * 1.6, u * 0.39), r3y = u * 0.11, d3 = u * 0.5, my = H - Math.max(8, H * 0.03);
+  const blue = '#2457C5', sw = Math.max(3, u * 0.005);
+  const wob = (d) => `<path d="${d}" fill="none" stroke="${blue}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/>`;
   svg.innerHTML = [
-    wob('M30,40 L970,42'),                                   // línia de fons
-    wob('M385,40 L383,300 L617,302 L615,42'),                // zona
-    wob('M383,300 C390,420 610,420 617,302'),                // cercle de tir lliure
-    wob('M383,300 C390,190 610,190 617,302'),
-    wob('M110,42 L112,150 C190,520 810,520 888,150 L890,42'),// línia de 3
-    wob('M28,600 L972,598'),                                 // mig camp
-    wob('M380,598 C390,500 610,500 620,598'),
-    `<path d="M455,70 L545,70" stroke="#333" stroke-width="7" stroke-linecap="round" opacity=".55"/>`,
-    `<ellipse cx="500" cy="96" rx="26" ry="16" fill="none" stroke="#E0631A" stroke-width="5" opacity=".75"/>`,
+    wob(`M${m},${by} L${W - m},${by + 2}`),                                        // línia de fons
+    wob(`M${cx - lw},${by} L${cx - lw - 2},${by + ll} L${cx + lw},${by + ll + 2} L${cx + lw},${by}`), // zona
+    wob(`M${cx - lw},${by + ll} C${cx - lw + 7},${by + ll + lw * 1.3} ${cx + lw - 7},${by + ll + lw * 1.3} ${cx + lw},${by + ll}`),
+    wob(`M${cx - lw},${by + ll} C${cx - lw + 7},${by + ll - lw * 1.3} ${cx + lw - 7},${by + ll - lw * 1.3} ${cx + lw},${by + ll}`),
+    wob(`M${cx - r3x},${by} L${cx - r3x + 2},${by + r3y} C${cx - r3x * 0.8},${by + d3} ${cx + r3x * 0.8},${by + d3} ${cx + r3x},${by + r3y} L${cx + r3x},${by}`), // línia de 3
+    wob(`M${m},${my} L${W - m},${my - 2}`),                                        // mig camp
+    wob(`M${cx - lw},${my} C${cx - lw + 7},${my - lw * 1.3} ${cx + lw - 7},${my - lw * 1.3} ${cx + lw},${my}`),
+    `<path d="M${cx - u * 0.045},${by + u * 0.03} L${cx + u * 0.045},${by + u * 0.03}" stroke="#333" stroke-width="${sw * 1.4}" stroke-linecap="round" opacity=".55"/>`,
+    `<ellipse cx="${cx}" cy="${by + u * 0.056}" rx="${u * 0.026}" ry="${u * 0.016}" fill="none" stroke="#E0631A" stroke-width="${sw}" opacity=".75"/>`,
   ].join('');
 }
 
 /* ---------- Samarretes ---------- */
-const SLOTS = [[14, 24], [36, 27], [64, 27], [86, 24], [10, 54], [30, 52], [50, 54], [70, 52], [90, 54], [10, 84], [30, 84], [50, 84], [70, 84], [90, 84]];
+const SLOTS_H = [[14, 24], [36, 27], [64, 27], [86, 24], [10, 54], [30, 52], [50, 54], [70, 52], [90, 54], [10, 84], [30, 84], [50, 84], [70, 84], [90, 84]];
+// En vertical: 3 columnes; la del mig més avall per no tapar la cistella
+const SLOTS_V = [[17, 11], [17, 30], [17, 49.5], [17, 69], [17, 88], [83, 11], [83, 30], [83, 49.5], [83, 69], [83, 88], [50, 22], [50, 38.5], [50, 55], [50, 71.5], [50, 88]];
+const isV = () => innerHeight > innerWidth * 1.05;
+let SLOTS = SLOTS_H;
+function setLayout() {
+  SLOTS = isV() ? SLOTS_V : SLOTS_H;
+  $('board').classList.toggle('v', SLOTS === SLOTS_V);
+}
 function shirtSVG(p) {
   return `<svg viewBox="0 0 100 112" aria-hidden="true">
     <path d="M30,8 L42,4 Q50,13 58,4 L70,8 L93,22 L83,43 L74,38 L74,106 L26,106 L26,38 L17,43 L7,22 Z" fill="#16214D" stroke="#0A0F2A" stroke-width="2.5" stroke-linejoin="round"/>
@@ -52,7 +66,7 @@ let shirts = [];   // { p, el, slot }
 function placeShirts(players) {
   const box = $('shirts');
   box.innerHTML = '';
-  const slots = shuffle(SLOTS.slice()).slice(0, players.length);
+  const slots = shuffle([...SLOTS.keys()]).slice(0, players.length);
   shirts = players.map((p, i) => {
     const el = document.createElement('button');
     el.className = 'gp-shirt';
@@ -67,10 +81,23 @@ function placeShirts(players) {
 }
 function moveShirt(s, slot, animate = true) {
   s.slot = slot;
+  const [x, y] = SLOTS[slot];
   s.el.style.transition = animate ? 'left .65s cubic-bezier(.5,0,.3,1.3), top .65s cubic-bezier(.5,0,.3,1.3)' : 'none';
-  s.el.style.left = `${slot[0]}%`; s.el.style.top = `${slot[1]}%`;
+  s.el.style.left = `${x}%`; s.el.style.top = `${y}%`;
 }
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function relayout() {
+  const was = SLOTS;
+  setLayout();
+  if (was !== SLOTS && shirts.length) {
+    const used = new Set();
+    shirts.forEach((s) => { if (s.slot < SLOTS.length && !used.has(s.slot)) used.add(s.slot); else s.slot = -1; });
+    const free = shuffle([...SLOTS.keys()].filter((i) => !used.has(i)));
+    shirts.forEach((s) => { if (s.slot < 0) s.slot = free.pop(); });
+  }
+  shirts.forEach((s) => moveShirt(s, s.slot, false));
+  drawCourt(); inkReset();
+}
 function center(s) {
   const b = $('board').getBoundingClientRect(), r = s.el.getBoundingClientRect();
   return [r.left - b.left + r.width / 2, r.top - b.top + r.height * 0.55];
@@ -161,7 +188,7 @@ async function showRound() {
   $('ball').classList.add('hidden');
   if (G.round >= 4) {
     hud('🔀 Les jugadores es mouen…');
-    const slots = shuffle(SLOTS.slice()).slice(0, shirts.length);
+    const slots = shuffle([...SLOTS.keys()]).slice(0, shirts.length);
     shirts.forEach((s, i) => moveShirt(s, slots[i]));
     await sleep(800); if (g !== G.gen) return;
   }
@@ -212,7 +239,7 @@ function popScore(t) {
   const e = document.createElement('div'); e.className = 'gp-pop'; e.textContent = t; $('board').appendChild(e);
   e.animate([{ opacity: 0, transform: 'translate(-50%,0) scale(.6)' }, { opacity: 1, transform: 'translate(-50%,-30%) scale(1.15)', offset: .3 }, { opacity: 0, transform: 'translate(-50%,-120%) scale(1)' }], { duration: 1000, fill: 'forwards' }).finished.then(() => e.remove());
 }
-function show(id) { ['intro', 'game', 'over'].forEach((v) => $(v).classList.toggle('hidden', v !== id)); }
+function show(id) { ['intro', 'game', 'over'].forEach((v) => $(v).classList.toggle('hidden', v !== id)); document.body.classList.toggle('playing', id === 'game'); }
 
 async function startGame() {
   if (!roster.length) { toast('Encara no hi ha la plantilla de l\'equip'); return; }
@@ -220,6 +247,7 @@ async function startGame() {
   G.gen++;
   Object.assign(G, { round: 1, score: 0, lives: 3, t0: performance.now() });
   show('game');
+  setLayout();
   drawCourt();
   placeShirts(shuffle(roster.slice()).slice(0, SLOTS.length));
   hud();
@@ -300,7 +328,8 @@ $('quitBtn').onclick = () => {
   show('intro'); toast('Partida descartada');
 };
 $('againBtn').onclick = startGame;
-addEventListener('resize', () => { if (G.phase === 'input' || G.phase === 'show') inkReset(); });
+let rT = 0;
+addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (!$('game').classList.contains('hidden')) relayout(); }, 120); });
 
 (async function init() {
   try {

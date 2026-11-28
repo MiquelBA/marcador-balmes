@@ -91,4 +91,22 @@
 .gp-over-card .btn.secondary, .gp-intro-card .btn.secondary { color: var(--navy); background: #EEF1F7; border-color: #CBD2E0; }
 .gp-quit { font-family: var(--font); font-weight: 800; color: #fff; background: rgba(229,72,77,.18); border: 1.5px solid rgba(229,72,77,.6); border-radius: 999px; padding: .45em .9em; font-size: .85rem; cursor: pointer; }
 .gp-quit:active { transform: scale(.95); }
-@media (max-width: 480px) { .gp-quit span { display: none; } .gp-hud { gap: 6px; } }
+
+/* ---------- Format vertical (mòbil dret): la pissarra ocupa tota la pantalla ---------- */
+.gp-board { container-type: size; }
+.gp-board.v { flex: 1 1 auto; width: 100%; max-width: 560px; aspect-ratio: auto; min-height: 320px; }
+.gp-board.v .gp-shirt { width: min(25cqw, 14.6cqh); }
+@media (orientation: portrait) {
+  body.playing .page-head { padding-top: 8px; padding-bottom: 8px; }
+  body.playing .page-head h1 { font-size: 1rem; }
+  body.playing .page-head h1 .team-cat, body.playing #rankBtn span { display: none; }
+  body.playing .gp-screen { padding-top: 8px; }
+  .gp-hud { grid-template-columns: auto auto 1fr auto; grid-template-areas: "r s l q" "m m m m"; gap: 6px 8px; margin-bottom: 8px; }
+  .gp-hud > :nth-child(1) { grid-area: r; }
+  .gp-hud > :nth-child(2) { grid-area: m; min-height: 1.4em; font-size: 1rem; }
+  .gp-hud > :nth-child(3) { grid-area: s; }
+  .gp-hud > :nth-child(4) { grid-area: l; text-align: center; letter-spacing: 0; }
+  .gp-hud > :nth-child(5) { grid-area: q; }
+  .gp-stat { padding: 2px 10px; min-width: 56px; }
+  .gp-stat b { font-size: 1.15rem; }
+}
