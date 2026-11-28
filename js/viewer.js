@@ -1,10 +1,10 @@
 import {
   sb, loadTeam, syncServerClock, serverNow, remainingMs, fmtClock, ordinal, fmtDate, esc, sides,
   unlockAudio, playSound, keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
-} from './common.js?v=10';
-import { showFinalEffect } from './effects.js?v=10';
-import { play as playMascot, createDetector, EVENT_NAMES } from './mascot.js?v=10';
-import { applyXmas } from './xmas.js?v=10';
+} from './common.js?v=11';
+import { showFinalEffect } from './effects.js?v=11';
+import { play as playMascot, createDetector, EVENT_NAMES } from './mascot.js?v=11';
+import { applyXmas } from './xmas.js?v=11';
 
 applyXmas();
 const detector = createDetector();

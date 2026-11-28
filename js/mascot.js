@@ -7,7 +7,7 @@
    - L'"atzar" surt del resultat del partit: tots els pares veuen la mateixa animació.
    ============================================================ */
 
-const SVG_URL = 'assets/mascota.svg?v=10';
+const SVG_URL = 'assets/mascota.svg?v=11';
 let svgText = null;
 const svgReady = fetch(SVG_URL).then((r) => r.text()).then((t) => { svgText = t; }).catch(() => {});
 
@@ -222,23 +222,28 @@ function run(event, seed, { xmas = document.body.classList.contains('xmas') } = 
       A(parts.head, [{ transform: 'rotate(-4deg)' }, { transform: 'rotate(4deg)' }], loop(null, 440, { direction: 'alternate' }));
       break;
     case 'shake':
+      bear.classList.add('hands-eyes');
       A(parts.root, [{ transform: 'translateX(-1.2%) rotate(-1.5deg)' }, { transform: 'translateX(1.2%) rotate(1.5deg)' }], loop(null, 70, { direction: 'alternate' }));
-      A(parts.armL, [{ transform: 'rotate(0)' }, { transform: 'rotate(-150deg)' }], { ...D, duration: 350 });
-      A(parts.armR, [{ transform: 'rotate(0)' }, { transform: 'rotate(150deg)' }], { ...D, duration: 350 });
+      A(parts.armL, [{ transform: 'rotate(0)' }, { transform: 'rotate(150deg)' }], { ...D, duration: 350 });
+      A(parts.armR, [{ transform: 'rotate(0)' }, { transform: 'rotate(-150deg)' }], { ...D, duration: 350 });
       break;
     case 'nails':
+      bear.classList.add('hands-mouth');
+      A(q('.b-hands-mouth'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-1.5%)' }], loop(null, 120, { direction: 'alternate' }));
       {
         const n = Math.max(4, Math.round(D.duration / 120));
         const kf = [{ transform: 'rotate(0)', offset: 0 }];
-        for (let i = 1; i <= n; i++) kf.push({ transform: `rotate(${i % 2 ? 140 : 147}deg)`, offset: Math.min(1, 0.12 + (0.88 * i) / n) });
+        for (let i = 1; i <= n; i++) kf.push({ transform: `rotate(${i % 2 ? -150 : -156}deg)`, offset: Math.min(1, 0.12 + (0.88 * i) / n) });
         A(parts.armR, kf, D);
       }
       A(parts.root, [{ transform: 'translateX(-.6%)' }, { transform: 'translateX(.6%)' }], loop(null, 90, { direction: 'alternate' }));
       break;
     case 'peek':
+      bear.classList.add('hands-eyes');
+      A(q('.b-hands-eyes'), [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1, offset: .7 }, { opacity: 0 }], loop(null, 1400));
       A(parts.root, [{ transform: 'translateY(0)' }, { transform: 'translateY(30%)', offset: .4 }, { transform: 'translateY(30%)', offset: .6 }, { transform: 'translateY(0)' }], loop(null, 1400, { easing: 'ease-in-out' }));
-      A(parts.armL, [{ transform: 'rotate(0)' }, { transform: 'rotate(-150deg)', offset: .3 }, { transform: 'rotate(-150deg)', offset: .7 }, { transform: 'rotate(0)' }], loop(null, 1400));
-      A(parts.armR, [{ transform: 'rotate(0)' }, { transform: 'rotate(150deg)', offset: .3 }, { transform: 'rotate(150deg)', offset: .7 }, { transform: 'rotate(0)' }], loop(null, 1400));
+      A(parts.armL, [{ transform: 'rotate(0)' }, { transform: 'rotate(150deg)', offset: .3 }, { transform: 'rotate(150deg)', offset: .7 }, { transform: 'rotate(0)' }], loop(null, 1400));
+      A(parts.armR, [{ transform: 'rotate(0)' }, { transform: 'rotate(-150deg)', offset: .3 }, { transform: 'rotate(-150deg)', offset: .7 }, { transform: 'rotate(0)' }], loop(null, 1400));
       break;
     case 'sweat':
       A(parts.root, [{ transform: 'translateX(-.8%)' }, { transform: 'translateX(.8%)' }], loop(null, 80, { direction: 'alternate' }));

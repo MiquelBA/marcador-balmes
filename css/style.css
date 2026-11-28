@@ -531,9 +531,9 @@ body.xmas .board, body.xmas .empty, body.xmas .page { z-index: 1; }
 body.xmas .page { position: relative; }
 .garland { position: fixed; top: 0; left: 0; right: 0; z-index: 3; pointer-events: none; }
 .garland svg { display: block; }
-.garland .gb { animation: gbswing 3s ease-in-out infinite alternate; transform-box: view-box; }
-@keyframes gbswing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
-@media (prefers-reduced-motion: reduce) { .garland .gb { animation: none; } }
+.garland .bauble { animation: gbswing 3.6s ease-in-out infinite alternate; transform-box: view-box; }
+@keyframes gbswing { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+@media (prefers-reduced-motion: reduce) { .garland .bauble { animation: none; } }
 
 body.xmas.court-bg {
   background:
@@ -547,21 +547,9 @@ body.xmas.court-bg {
 body.xmas .board { padding-top: calc(var(--garland-h, 40px) * .85 + max(1dvh, env(safe-area-inset-top))); }
 body.xmas .board .clock-wrap { position: relative; z-index: 4; }
 
-/* Neu acumulada a sobre dels requadres */
+/* Neu acumulada a sobre dels requadres (SVG orgànic generat a xmas.js) */
 body.xmas .team-name, body.xmas .clock-box { position: relative; overflow: visible; }
-body.xmas .team-name::before, body.xmas .clock-box::before {
-  content: ''; position: absolute; left: 8%; right: 8%; top: -.42em; height: .62em; pointer-events: none;
-  background:
-    radial-gradient(circle at 10% 100%, #fff 38%, transparent 40%),
-    radial-gradient(circle at 30% 90%, #fff 44%, transparent 46%),
-    radial-gradient(circle at 52% 100%, #fff 40%, transparent 42%),
-    radial-gradient(circle at 74% 85%, #fff 46%, transparent 48%),
-    radial-gradient(circle at 92% 100%, #fff 36%, transparent 38%);
-  background-size: 20% 100%; background-repeat: no-repeat;
-  background-position: 0 0, 25% 0, 50% 0, 75% 0, 100% 0;
-  filter: drop-shadow(0 2px 0 rgba(0,0,0,.12));
-}
-body.xmas .clock-box::before { top: -.22em; height: .32em; left: 10%; right: 10%; }
+.snowcap { position: absolute; pointer-events: none; overflow: visible; z-index: 2; }
 body.xmas .team-name::after {
   content: ''; position: absolute; right: -.35em; top: -.55em; width: 1em; height: 1em; pointer-events: none;
   background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 4 L26 16 L20 13 L14 16 Z' fill='%232F7D32'/%3E%3Cpath d='M8 20 C14 14 18 16 20 22 C22 16 26 14 32 20 C26 22 24 26 20 24 C16 26 14 22 8 20 Z' fill='%232F7D32' stroke='%231B5E20'/%3E%3Ccircle cx='17' cy='24' r='4' fill='%23D62C3A'/%3E%3Ccircle cx='23' cy='25' r='4' fill='%23D62C3A'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23D62C3A'/%3E%3C/svg%3E");
@@ -584,5 +572,8 @@ body.xmas .page-head { border-bottom: 3px solid #D62C3A; }
 .fx-bear-slot .fx-bear { width: min(30dvh, 26vw); margin: calc(-1 * min(22dvh, 19vw)) auto 0; }
 .fx-emoji.small { font-size: clamp(1.4rem, 6dvh, 2.6rem); }
 .mascot-stage.size-l .mascot-text { top: auto; bottom: 5dvh; z-index: 2; }
-body.xmas .board .team-tag { margin-bottom: .55em; }
+body.xmas .board .team-tag { margin-bottom: 1em; }
 @media (orientation: landscape) and (max-height: 420px) { body.xmas .brand-text .team-cat::after { content: ''; } }
+.bear .b-hands { display: none; }
+.bear.hands-eyes .b-hands-eyes, .bear.hands-mouth .b-hands-mouth { display: inline; }
+body.xmas .board .clock-wrap { margin-top: .6dvh; }

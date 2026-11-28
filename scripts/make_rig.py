@@ -13,6 +13,21 @@ SW = f'stroke="{OUT}" stroke-width="6" stroke-linejoin="round" stroke-linecap="r
 RED, RED_SH, WHITE = '#D62C3A', '#A81E2B', '#FFFFFF'
 
 
+DEFS = (
+    '<defs>'
+    '<radialGradient id="mfur" cx="40%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFDF9"/><stop offset=".5" stop-color="#F1EADF"/><stop offset=".85" stop-color="#DDD0BF"/><stop offset="1" stop-color="#CBBBA7"/></radialGradient>'
+    '<radialGradient id="mred" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#EE4552"/><stop offset="1" stop-color="#B71F2C"/></radialGradient>'
+    '<radialGradient id="mnavy" cx="45%" cy="28%" r="80%"><stop offset="0" stop-color="#2A3B86"/><stop offset=".55" stop-color="#18245A"/><stop offset="1" stop-color="#0B1230"/></radialGradient>'
+    '<linearGradient id="mlime" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B8EE5E"/><stop offset=".6" stop-color="#8CD234"/><stop offset="1" stop-color="#6DB321"/></linearGradient>'
+    '<radialGradient id="mao" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".6" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>'
+    '<radialGradient id="mmuzzle" cx="45%" cy="30%" r="75%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#F7F1E8"/><stop offset="1" stop-color="#E6DACB"/></radialGradient>'
+    '<radialGradient id="mear" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#EED8C6"/><stop offset="1" stop-color="#CDB09A"/></radialGradient>'
+    '<radialGradient id="mpad" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#F4E2D3"/><stop offset="1" stop-color="#D8BCA6"/></radialGradient>'
+    '<radialGradient id="meye" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#6B4433"/><stop offset=".55" stop-color="#2A1A14"/><stop offset="1" stop-color="#120A07"/></radialGradient>'
+    '<radialGradient id="mnose" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#7A4A36"/><stop offset=".6" stop-color="#4B2E22"/><stop offset="1" stop-color="#2E1A12"/></radialGradient>'
+    '</defs>')
+
+
 def g(cls, inner, origin=None):
     st = f' style="transform-origin:{origin[0]}px {origin[1]}px"' if origin else ''
     return f'<g class="{cls}"{st}>\n{inner}\n</g>'
@@ -21,9 +36,7 @@ def g(cls, inner, origin=None):
 def rig():
     s = []
     s.append('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" class="bear-svg" aria-hidden="true">')
-    s.append('<defs><radialGradient id="mfur" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="#FBF7F1"/>'
-             '<stop offset=".65" stop-color="#EFE8DE"/><stop offset="1" stop-color="#DCCFBF"/></radialGradient>'
-             '<radialGradient id="mred" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#EE4552"/><stop offset="1" stop-color="#B71F2C"/></radialGradient></defs>')
+    s.append(DEFS)
     FUR = 'url(#mfur)'
 
     s.append('<ellipse class="b-shadow" cx="300" cy="668" rx="200" ry="20" fill="#000" opacity=".18"/>')
@@ -31,8 +44,12 @@ def rig():
     # tors
     torso = "M195,372 C170,420 168,500 188,548 L412,548 C432,500 430,420 405,372 C370,350 230,350 195,372 Z"
     body.append(f'<clipPath id="mtorso"><path d="{torso}"/></clipPath>')
-    body.append(f'<path d="{torso}" fill="{NAVY}" {SW}/>')
-    body.append(f'<path clip-path="url(#mtorso)" d="M150,340 L450,340 L450,430 C400,452 360,432 300,446 C240,460 200,438 150,452 Z" fill="{LIME}"/>')
+    body.append(f'<path d="{torso}" fill="url(#mnavy)" {SW}/>')
+    body.append(f'<path clip-path="url(#mtorso)" d="M150,340 L450,340 L450,430 C400,452 360,432 300,446 C240,460 200,438 150,452 Z" fill="url(#mlime)"/>')
+    # volum: costats foscos i ombra del cap sobre el pit
+    body.append('<path clip-path="url(#mtorso)" d="M150,340 L230,340 C205,420 205,500 222,560 L150,560 Z" fill="#000" opacity=".16"/>')
+    body.append('<path clip-path="url(#mtorso)" d="M450,340 L380,340 C402,420 402,500 386,560 L450,560 Z" fill="#000" opacity=".2"/>')
+    body.append('<ellipse clip-path="url(#mtorso)" cx="300" cy="372" rx="160" ry="44" fill="url(#mao)"/>')
     body.append(f'<path clip-path="url(#mtorso)" d="M150,452 C200,438 240,460 300,446 C360,432 400,452 450,430" fill="none" stroke="{LIME_SH}" stroke-width="5"/>')
     body.append(f'<g clip-path="url(#mtorso)" fill="{LIME_SH}" opacity=".45"><ellipse cx="240" cy="405" rx="28" ry="12"/><ellipse cx="330" cy="398" rx="22" ry="10"/><ellipse cx="380" cy="420" rx="16" ry="8"/></g>')
     body.append(f'<path d="{torso}" fill="none" {SW}/>')
@@ -40,7 +57,9 @@ def rig():
     # pantalons
     shorts = "M186,530 C178,560 176,590 182,612 L292,616 L300,590 L308,616 L418,612 C424,590 422,560 414,530 Z"
     body.append(f'<clipPath id="mshorts"><path d="{shorts}"/></clipPath>')
-    body.append(f'<path d="{shorts}" fill="{NAVY}" {SW}/>')
+    body.append(f'<path d="{shorts}" fill="url(#mnavy)" {SW}/>')
+    body.append('<ellipse clip-path="url(#mshorts)" cx="300" cy="532" rx="130" ry="18" fill="url(#mao)"/>')
+    body.append('<path clip-path="url(#mshorts)" d="M296,580 L304,580 L312,620 L288,620 Z" fill="#000" opacity=".25"/>')
     body.append(f'<g clip-path="url(#mshorts)" fill="{LIME}"><path d="M178,540 L200,540 L196,620 L174,620 Z"/><path d="M400,540 L422,540 L426,620 L404,620 Z"/></g>')
     body.append(f'<path d="{shorts}" fill="none" {SW}/>')
     body.append(f'<path d="M190,546 C260,556 340,556 410,546" fill="none" stroke="{NAVY_SH}" stroke-width="5" stroke-linecap="round"/>')
@@ -48,7 +67,7 @@ def rig():
     feet = []
     for name, fx, rot in (('b-footL', 215, -0.22), ('b-footR', 385, 0.22)):
         f = [f'<path d="{tuft(fx, 630, 66, 54, n=20, amp=.09, rot=rot)}" fill="{FUR}" {SW}/>',
-             f'<ellipse cx="{fx}" cy="638" rx="36" ry="30" fill="{PAD}" transform="rotate({math.degrees(rot):.0f} {fx} 638)"/>']
+             f'<ellipse cx="{fx}" cy="638" rx="36" ry="30" fill="url(#mpad)" transform="rotate({math.degrees(rot):.0f} {fx} 638)"/>']
         for dx in (-21, 0, 21):
             f.append(f'<circle cx="{fx + dx * math.cos(rot):.1f}" cy="{610 + dx * math.sin(rot) + abs(dx) * 0.15:.1f}" r="7.5" fill="{PAD}"/>')
         feet.append(g(name, '\n'.join(f), (fx, 600)))
@@ -66,24 +85,30 @@ def rig():
     head = []
     for ex, ey in ((172, 118), (428, 118)):
         head.append(f'<path d="{tuft(ex, ey, 60, 58, n=18, amp=.11)}" fill="{FUR}" {SW}/>')
-        head.append(f'<ellipse cx="{ex + (12 if ex < 300 else -12)}" cy="{ey + 8}" rx="30" ry="30" fill="{EAR_IN}"/>')
-    head.append(f'<path d="{tuft(300, 238, 172, 150, n=34, amp=.085)}" fill="{FUR}" {SW}/>')
+        head.append(f'<ellipse cx="{ex + (12 if ex < 300 else -12)}" cy="{ey + 8}" rx="30" ry="30" fill="url(#mear)"/>')
+    hp = tuft(300, 238, 172, 150, n=34, amp=.085)
+    head.append(f'<clipPath id="mheadc"><path d="{hp}"/></clipPath>')
+    head.append(f'<path d="{hp}" fill="{FUR}" {SW}/>')
+    head.append('<ellipse clip-path="url(#mheadc)" cx="300" cy="392" rx="210" ry="96" fill="url(#mao)" opacity=".7"/>')
+    head.append('<path clip-path="url(#mheadc)" d="M150,210 C160,140 220,100 290,94" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity=".55"/>')
     head.append(B.fur_strokes(300, 222, 145, 120, 11, length=12, width=3, avoid=[(300, 292, 100, 80), (238, 226, 40, 40), (362, 226, 40, 40)]))
-    head.append(f'<path d="{tuft(300, 300, 86, 64, n=26, amp=.06)}" fill="{FUR_HI}" stroke="{FUR_SH}" stroke-width="3"/>')
+    head.append('<ellipse cx="300" cy="318" rx="92" ry="58" fill="url(#mao)" opacity=".45"/>')
+    head.append(f'<path d="{tuft(300, 300, 86, 64, n=26, amp=.06)}" fill="url(#mmuzzle)" stroke="{FUR_SH}" stroke-width="3"/>')
     head.append('<ellipse class="b-blush" cx="200" cy="292" rx="26" ry="15" fill="#F2A7A0" opacity=".45"/>')
     head.append('<ellipse class="b-blush" cx="400" cy="292" rx="26" ry="15" fill="#F2A7A0" opacity=".45"/>')
     # ulls oberts / feliços (^ ^)
     for side, ex in (('L', 238), ('R', 362)):
         head.append(g(f'b-eye b-eye-open b-eye{side}',
-                      f'<ellipse cx="{ex}" cy="226" rx="17" ry="20" fill="#2A1A14"/>'
+                      f'<ellipse cx="{ex}" cy="226" rx="17" ry="20" fill="url(#meye)"/>'
                       f'<circle class="b-glint" cx="{ex + 5}" cy="219" r="6" fill="#fff"/>'
                       f'<circle cx="{ex - 6}" cy="234" r="2.8" fill="#fff" opacity=".85"/>', (ex, 226)))
         head.append(g(f'b-eye b-eye-happy b-eyeH{side}',
                       f'<path d="M{ex-19},232 Q{ex},206 {ex+19},232" fill="none" stroke="{OUT}" stroke-width="8" stroke-linecap="round"/>'))
     head.append(f'<path class="b-brow b-browL" d="M214,192 Q236,180 258,190" fill="none" stroke="{FUR_SH}" stroke-width="6" stroke-linecap="round" style="transform-origin:236px 188px"/>')
     head.append(f'<path class="b-brow b-browR" d="M342,190 Q364,180 386,192" fill="none" stroke="{FUR_SH}" stroke-width="6" stroke-linecap="round" style="transform-origin:364px 188px"/>')
-    head.append(f'<path d="M268,268 C268,250 332,250 332,268 C332,288 312,300 300,300 C288,300 268,288 268,268 Z" fill="{NOSE}" stroke="{OUT}" stroke-width="5"/>')
-    head.append('<ellipse cx="288" cy="263" rx="11" ry="6" fill="#fff" opacity=".55"/>')
+    head.append(f'<path d="M268,268 C268,250 332,250 332,268 C332,288 312,300 300,300 C288,300 268,288 268,268 Z" fill="url(#mnose)" stroke="{OUT}" stroke-width="5"/>')
+    head.append('<ellipse cx="288" cy="262" rx="12" ry="6.5" fill="#fff" opacity=".7"/>')
+    head.append('<circle cx="312" cy="268" r="3" fill="#fff" opacity=".45"/>')
     # boques
     head.append(g('b-mouth b-mouth-smile',
                   f'<path d="M300,300 L300,316" stroke="{OUT}" stroke-width="5" stroke-linecap="round"/>'
@@ -95,6 +120,14 @@ def rig():
     head.append(g('b-mouth b-mouth-o',
                   f'<path d="M300,300 L300,312" stroke="{OUT}" stroke-width="5" stroke-linecap="round"/>'
                   f'<ellipse cx="300" cy="330" rx="13" ry="16" fill="#7A2E2E" stroke="{OUT}" stroke-width="5"/>'))
+    # potes davant de la cara (per als nervis: tapar-se els ulls o mossegar-se les ungles)
+    head.append(g('b-hands b-hands-eyes',
+                  f'<path d="{tuft(232, 238, 44, 40, n=16, amp=.1)}" fill="{FUR}" {SW}/>'
+                  f'<path d="{tuft(368, 238, 44, 40, n=16, amp=.1)}" fill="{FUR}" {SW}/>'
+                  f'<path d="M212,246 q10,8 22,4 M348,250 q12,4 22,-4" fill="none" stroke="{FUR_SH}" stroke-width="4" stroke-linecap="round"/>'))
+    head.append(g('b-hands b-hands-mouth',
+                  f'<path d="{tuft(326, 338, 36, 32, n=14, amp=.1)}" fill="{FUR}" {SW}/>'
+                  f'<path d="M310,344 q8,6 18,3" fill="none" stroke="{FUR_SH}" stroke-width="4" stroke-linecap="round"/>'))
     # gorro de Pare Noel (només amb el tema de Nadal)
     hat = [
         f'<path d="M168,118 C190,40 280,8 360,22 C410,30 450,60 470,96 C440,86 420,86 400,96 C380,70 330,58 300,70 C250,86 214,104 200,120 Z" fill="url(#mred)" {SW}/>',
