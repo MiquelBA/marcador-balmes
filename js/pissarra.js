@@ -45,7 +45,7 @@ function shirtSVG(p) {
     <path d="M30,8 L42,4 Q50,13 58,4 L70,8 L93,22 L88,32 L70,22 L30,22 L12,32 L7,22 Z" fill="#8CD234"/>
     <path d="M26,46 L31,46 L31,106 L26,106 Z M69,46 L74,46 L74,106 L69,106 Z" fill="#8CD234"/>
     <text x="50" y="40" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="${p.name.length > 7 ? 9 : 11}" fill="#fff" letter-spacing=".5">${esc(p.name.toUpperCase())}</text>
-    <text x="50" y="88" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="44" fill="#fff" stroke="#8CD234" stroke-width="1.6" paint-order="stroke">${p.number}</text>
+    <text x="50" y="${String(p.number).length > 1 ? 84 : 86}" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="900" font-size="${String(p.number).length > 1 ? 29 : 36}" fill="#fff" stroke="#8CD234" stroke-width="1.6" paint-order="stroke">${p.number}</text>
   </svg>`;
 }
 let shirts = [];   // { p, el, slot }
@@ -112,13 +112,13 @@ async function moveBall(from, to, via, ms) {
     const y = (1 - t) ** 2 * from[1] + 2 * (1 - t) * t * via[1] + t * t * to[1] - Math.sin(Math.PI * t) * 18;
     pts.push({ transform: `translate(${x}px, ${y}px) translate(-50%,-50%) rotate(${t * 360}deg)` });
   }
-  await ball.animate(pts, { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished;
+  await ball.animate(pts, { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished.catch(() => {});
 }
 function ballAt(pt) { const ball = $('ball'); ball.classList.remove('hidden'); ball.animate([{ transform: `translate(${pt[0]}px, ${pt[1]}px) translate(-50%,-50%) scale(1.3)` }, { transform: `translate(${pt[0]}px, ${pt[1]}px) translate(-50%,-50%) scale(1)` }], { duration: 250, fill: 'forwards' }); }
 function flash(s, cls, ms = 450) { s.el.classList.remove(cls); void s.el.offsetWidth; s.el.classList.add(cls); setTimeout(() => s.el.classList.remove(cls), ms); }
 
 /* ---------- Partida ---------- */
-const G = { round: 1, score: 0, lives: 3, seq: [], pos: 0, phase: 'idle', t0: 0, lastTap: 0, roundPts: 0, best: 0 };
+const G = { gen: 0, round: 1, score: 0, lives: 3, seq: [], pos: 0, phase: 'idle', t0: 0, lastTap: 0, roundPts: 0, best: 0 };
 function hud(msg) {
   $('hudRound').textContent = G.round; $('hudScore').textContent = G.score;
   $('hudLives').textContent = '❤️'.repeat(G.lives) + '🤍'.repeat(3 - G.lives);
@@ -135,34 +135,35 @@ function newSequence() {
   return seq;
 }
 async function showRound() {
+  const g = G.gen;
   G.phase = 'show';
   G.seq = newSequence(); G.pos = 0; G.roundPts = 0;
   shirts.forEach((s) => s.el.classList.remove('done', 'hint'));
   hud(`👀 Mira la jugada <small>(${G.seq.length} passades)</small>`);
   inkReset();
   $('ball').classList.add('hidden');
-  await sleep(500);
+  await sleep(500); if (g !== G.gen) return;
   const step = Math.max(420, 760 - G.round * 30);
   ballAt(center(G.seq[0])); flash(G.seq[0], 'pulse');
-  await sleep(step * 0.7);
+  await sleep(step * 0.7); if (g !== G.gen) return;
   for (let i = 1; i < G.seq.length; i++) {
     const a = center(G.seq[i - 1]), b = center(G.seq[i]);
     const via = drawArrow(a, b, step * 0.9);
-    await moveBall(a, b, via, step);
+    await moveBall(a, b, via, step); if (g !== G.gen) return;
     flash(G.seq[i], 'pulse');
-    await sleep(step * 0.25);
+    await sleep(step * 0.25); if (g !== G.gen) return;
   }
-  await sleep(500);
+  await sleep(500); if (g !== G.gen) return;
   // esborrar la pissarra
   const ink = document.querySelector('.gp-ink');
-  await ink.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).finished;
+  await ink.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).finished.catch(() => {}); if (g !== G.gen) return;
   inkReset(); ink.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, fill: 'forwards' });
   $('ball').classList.add('hidden');
   if (G.round >= 4) {
     hud('🔀 Les jugadores es mouen…');
     const slots = shuffle(SLOTS.slice()).slice(0, shirts.length);
     shirts.forEach((s, i) => moveShirt(s, slots[i]));
-    await sleep(800);
+    await sleep(800); if (g !== G.gen) return;
   }
   G.phase = 'input'; G.lastTap = performance.now();
   hud('✋ <b>Ara tu!</b> Toca les samarretes en ordre');
@@ -170,6 +171,7 @@ async function showRound() {
 let prevPt = null;
 async function onTap(s) {
   if (G.phase !== 'input') return;
+  const g = G.gen;
   const want = G.seq[G.pos];
   const now = performance.now();
   if (s === want) {
@@ -189,7 +191,7 @@ async function onTap(s) {
       popScore(`+${G.roundPts + bonus}`);
       G.round++;
       hud(['🔥 Molt bé!', '👏 Perfecte!', '💪 Quina memòria!', '⭐ Crack!'][G.round % 4]);
-      await sleep(1000);
+      await sleep(1000); if (g !== G.gen) return;
       prevPt = null;
       showRound();
     }
@@ -200,7 +202,7 @@ async function onTap(s) {
     want.el.classList.add('hint');
     G.lives--;
     hud(`❌ Era la <b>${esc(want.p.name)} (${want.p.number})</b>`);
-    await sleep(1400);
+    await sleep(1400); if (g !== G.gen) return;
     prevPt = null;
     if (G.lives <= 0) return gameOver();
     showRound();
@@ -215,6 +217,7 @@ function show(id) { ['intro', 'game', 'over'].forEach((v) => $(v).classList.togg
 async function startGame() {
   if (!roster.length) { toast('Encara no hi ha la plantilla de l\'equip'); return; }
   if (!player && !(await register())) return;
+  G.gen++;
   Object.assign(G, { round: 1, score: 0, lives: 3, t0: performance.now() });
   show('game');
   drawCourt();
@@ -288,6 +291,14 @@ $('rank').addEventListener('click', (e) => { if (e.target === $('rank')) $('rank
 $('rankBtn').onclick = () => openRank();
 $('overRankBtn').onclick = () => openRank();
 $('playBtn').onclick = startGame;
+$('quitBtn').onclick = () => {
+  if (G.phase === 'idle' || G.phase === 'over') return;
+  if (!confirm('Vols sortir del joc? Aquesta partida no comptarà.')) return;
+  G.gen++; G.phase = 'idle'; prevPt = null;
+  document.getAnimations?.().forEach((a) => { if ($('board').contains(a.effect?.target)) a.cancel(); });
+  $('ball').classList.add('hidden'); inkReset();
+  show('intro'); toast('Partida descartada');
+};
 $('againBtn').onclick = startGame;
 addEventListener('resize', () => { if (G.phase === 'input' || G.phase === 'show') inkReset(); });
 

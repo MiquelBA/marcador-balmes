@@ -41,7 +41,7 @@
 .gp-rank-list { overflow-y: auto; min-height: 120px; }
 
 /* Joc */
-.gp-hud { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; max-width: 1100px; width: 100%; margin: 0 auto 10px; font-family: var(--font); }
+.gp-hud { display: grid; grid-template-columns: auto 1fr auto auto auto; gap: 10px; align-items: center; max-width: 1100px; width: 100%; margin: 0 auto 10px; font-family: var(--font); }
 .gp-stat { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px; text-align: center; min-width: 64px; }
 .gp-stat small { display: block; font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
 .gp-stat b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
@@ -89,3 +89,6 @@
 .gp-over-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
 .gp-over-card .btn.secondary, .gp-intro-card .btn.secondary { color: var(--navy); background: #EEF1F7; border-color: #CBD2E0; }
+.gp-quit { font-family: var(--font); font-weight: 800; color: #fff; background: rgba(229,72,77,.18); border: 1.5px solid rgba(229,72,77,.6); border-radius: 999px; padding: .45em .9em; font-size: .85rem; cursor: pointer; }
+.gp-quit:active { transform: scale(.95); }
+@media (max-width: 480px) { .gp-quit span { display: none; } .gp-hud { gap: 6px; } }
