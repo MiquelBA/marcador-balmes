@@ -112,7 +112,7 @@ function render(prev) {
 
   const where = [m.location, fmtDate(m.match_date, { day: 'numeric', month: 'short' })].filter(Boolean);
   $('meta').innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>${esc(where.join(' · '))}</span>`;
-  document.title = `${L.short} ${L.score}–${R.score} ${R.short} · Marcador`;
+  document.title = `${document.body.querySelector('.env-tag') ? '🧪 ' : ''}${L.short} ${L.score}–${R.score} ${R.short} · Marcador`;
   lastClockText = '';
   tick();
 }
