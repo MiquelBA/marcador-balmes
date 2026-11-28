@@ -1,0 +1,83 @@
+/* =========================================================
+   PLANXA EL DORSAL!
+   ========================================================= */
+.pl-title { font-family: 'Bungee', var(--font) !important; color: #1F3685 !important; text-shadow: 3px 3px 0 #A6D84B; letter-spacing: .02em; }
+.pl-story { background: #FFF7E0; border: 1.5px dashed #F5B82E; border-radius: 12px; padding: 8px 12px; }
+.pl-hud { grid-template-columns: 1fr 1.2fr .8fr auto auto; }
+.pl-streak.hot { border-color: #FF7A1A; background: rgba(255,122,26,.22); box-shadow: 0 0 14px rgba(255,122,26,.5); }
+.pl-streak.hot b { color: #FFD9A0; }
+.gp-time.minus::after { color: #FF6B70 !important; }
+
+.pl-stage {
+  position: relative; flex: 1; min-height: 0; width: 100%; max-width: 620px;
+  display: flex; flex-direction: column; gap: 10px; padding: 12px 8px 8px;
+  border-radius: 20px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 2px, transparent 2px 22px),
+    radial-gradient(ellipse at 50% 0%, #22318f 0%, #0d1358 55%, #080b3a 100%);
+  box-shadow: 0 0 0 3px rgba(166,216,75,.5), 0 18px 40px rgba(0,0,0,.5), inset 0 0 40px rgba(0,0,0,.45);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none;
+}
+/* Corda d'estendre amb pinces */
+.pl-shirts { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding-top: 10px; }
+.pl-shirts::before { content: ''; position: absolute; left: -2%; right: -2%; top: 6px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #c9b38a, #efe2c4, #c9b38a); box-shadow: 0 2px 3px rgba(0,0,0,.4); }
+.pl-shirt { position: relative; display: flex; flex-direction: column; align-items: center; transition: filter .2s; }
+.pl-shirt::before { content: ''; position: absolute; top: -8px; width: 8px; height: 16px; border-radius: 2px; background: #E5484D; box-shadow: inset -2px 0 0 rgba(0,0,0,.25); z-index: 2; }
+.pl-shirt svg { width: 100%; max-width: 110px; aspect-ratio: 100/112; display: block; filter: drop-shadow(0 5px 5px rgba(0,0,0,.4)); }
+.pl-name { order: 2; margin-top: 2px; font-family: var(--font); font-weight: 900; font-size: clamp(.68rem, 3.1vw, .95rem); text-transform: uppercase; letter-spacing: .02em; color: #fff; background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pl-shirt.cur .pl-name { background: var(--green); color: var(--navy); box-shadow: 0 0 12px rgba(166,216,75,.7); }
+.pl-shirt.cur svg { animation: plCur 1s ease-in-out infinite; }
+@keyframes plCur { 50% { transform: translateY(-4px) rotate(-2deg); filter: drop-shadow(0 0 10px rgba(166,216,75,.8)) drop-shadow(0 8px 6px rgba(0,0,0,.4)); } }
+.pl-shirt.done .pl-name { background: rgba(166,216,75,.18); color: var(--green-2); }
+.pl-shirt.bad svg { filter: grayscale(.4) drop-shadow(0 0 10px #E5484D); }
+.pl-shirt.gold svg { filter: drop-shadow(0 0 8px rgba(255,210,80,.9)) drop-shadow(0 5px 5px rgba(0,0,0,.4)); }
+.pl-tag { order: 3; font-family: var(--font); font-size: .62rem; font-weight: 800; color: #FFE27A; text-transform: uppercase; letter-spacing: .06em; }
+.pl-x { position: absolute; left: 50%; top: 40%; transform: translate(-50%,-50%) rotate(-8deg); font-family: 'Bungee', var(--font); font-size: clamp(2.2rem, 12vw, 4rem); color: #FF4D55; -webkit-text-stroke: 3px #fff; paint-order: stroke fill; animation: plX .3s ease-out; }
+@keyframes plX { from { transform: translate(-50%,-50%) scale(2.5) rotate(-20deg); opacity: 0; } }
+
+.pl-msg { text-align: center; font-family: var(--font); font-weight: 800; font-size: clamp(1rem, 4.6vw, 1.3rem); min-height: 1.4em; }
+.pl-msg b { color: var(--green-2); text-transform: uppercase; }
+
+/* Safata de dorsals */
+.pl-tray { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-content: center; padding: 4px 6px 6px; }
+.pl-patch {
+  position: relative; aspect-ratio: 1; max-height: 92px; justify-self: center; width: 100%; max-width: 92px;
+  border: 0; border-radius: 14px; cursor: pointer; padding: 0;
+  background: linear-gradient(160deg, #ffffff 0%, #eef1f7 60%, #d9dfeb 100%);
+  box-shadow: 0 5px 0 #9aa6c2, 0 8px 14px rgba(0,0,0,.45), inset 0 0 0 3px rgba(31,54,133,.08);
+  font-family: 'Bungee', var(--font); color: var(--navy); font-size: clamp(1.6rem, 8.5vw, 2.4rem);
+  transition: transform .08s, box-shadow .08s;
+}
+.pl-patch::before { content: ''; position: absolute; inset: 6px; border-radius: 9px; border: 2px dashed rgba(31,54,133,.18); pointer-events: none; }
+.pl-patch span { position: relative; text-shadow: 0 2px 0 rgba(131,187,38,.55); }
+.pl-patch:active { transform: translateY(4px); box-shadow: 0 1px 0 #9aa6c2, 0 3px 6px rgba(0,0,0,.4); }
+.pl-patch.gold { background: linear-gradient(160deg, #FFF3B0 0%, #F5C33B 55%, #C58B0E 100%); color: #5A3A00; box-shadow: 0 5px 0 #8A5E00, 0 0 18px rgba(255,200,60,.6), 0 8px 14px rgba(0,0,0,.45); }
+.pl-patch.gold::before { border: 2px dashed rgba(90,58,0,.55); }
+.pl-patch.gold span { text-shadow: 0 2px 0 #fff3b0; }
+.pl-patch.used { visibility: hidden; }
+.pl-patch.wrong { background: #FF6B70; color: #fff; box-shadow: 0 5px 0 #8E1C22, 0 0 18px rgba(229,72,77,.7); animation: plShake .35s; }
+.pl-patch.hint { outline: 4px solid var(--green-2); outline-offset: 3px; animation: plHint .5s ease-in-out infinite alternate; }
+@keyframes plHint { to { transform: scale(1.1); } }
+@keyframes plShake { 25% { transform: translateX(-6px) rotate(-4deg); } 75% { transform: translateX(6px) rotate(4deg); } }
+.pl-patch.fly { position: fixed; z-index: 50; pointer-events: none; margin: 0; }
+
+.pl-iron { position: absolute; z-index: 6; pointer-events: none; filter: drop-shadow(0 8px 8px rgba(0,0,0,.45)); }
+.pl-iron svg { width: 100%; display: block; }
+.cr-pts.gold { color: #FFE27A; }
+.cr-pts.steam { color: #fff; font-size: clamp(.8rem, 3.6vw, 1.05rem); -webkit-text-stroke: 1.5px #5076BB; }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .pl-stage { max-width: 900px; flex-direction: row; flex-wrap: wrap; gap: 6px; padding: 8px; }
+  .pl-shirts { flex: 1 1 55%; align-self: center; }
+  .pl-shirt svg { max-width: 76px; }
+  .pl-msg { order: -1; flex-basis: 100%; min-height: 0; }
+  .pl-tray { flex: 1 1 35%; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .pl-patch { max-width: 64px; max-height: 64px; font-size: 1.5rem; }
+}
+@media (orientation: portrait) {
+  .pl-stage { justify-content: space-evenly; padding-top: 18px; }
+  .pl-shirts { padding-top: 14px; }
+  .pl-tray { flex: none; gap: 14px; padding: 0 4px; }
+  .pl-patch { max-width: 104px; max-height: 104px; font-size: clamp(1.8rem, 9.5vw, 2.7rem); }
+  .pl-msg { font-size: clamp(1.15rem, 5.4vw, 1.5rem); }
+}

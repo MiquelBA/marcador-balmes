@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#060645">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Planxa el dorsal! · Marcador Balmes</title>
+  <meta name="description" content="Planxa els dorsals a les jugadores de l'equip">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&family=Permanent+Marker&family=Bungee&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=21">
+  <link rel="stylesheet" href="css/pissarra.css?v=21">
+  <link rel="stylesheet" href="css/crush.css?v=21">
+  <link rel="stylesheet" href="css/planxa.css?v=21">
+</head>
+<body class="court-bg game-page">
+  <header class="page-head">
+    <a href="index.html" class="icon-btn" aria-label="Tornar al marcador" style="width:40px;height:40px;font-size:1.1rem">←</a>
+    <h1>Planxa el dorsal!<span class="team-cat" data-team-cat>Bàsquet Prealeví Femení</span></h1>
+    <button id="rankBtn" class="pill-btn" aria-label="Rànquing">🏆 <span>Rànquing</span></button>
+  </header>
+
+  <!-- Inici -->
+  <section id="intro" class="gp-screen">
+    <div class="gp-intro">
+      <div class="gp-intro-card">
+        <div class="gp-logo">🧺👕</div>
+        <h2 class="pl-title">Planxa el dorsal!</h2>
+        <p class="gp-lead pl-story">Les samarretes han sortit de la rentadora i <b>els dorsals s'han desenganxat!</b> Abans del partit els has de tornar a planxar a cada jugadora… ràpid i sense equivocar-te!</p>
+        <ol class="gp-how">
+          <li>Surten <b>5 jugadores</b>. Toca el dorsal de cadascuna <b>per ordre</b> i… <b>PSSST-PAM!</b> planxat.</li>
+          <li>Compte amb els <b>dorsals trampa</b>! Si t'equivoques, <b>−2 s</b> i ve un altre equip.</li>
+          <li>⏱️ Comences amb <b>1 minut</b>. Cada equip complet suma <b>+3 s</b>, i si no falles fas <b>ratxa</b> (x2, x3…).</li>
+          <li>🧵 Alguns pares van fer <b>brodar</b> els dorsals: els <b>daurats</b> no es desenganxen mai i valen <b>doble</b>!</li>
+        </ol>
+        <div id="who" class="gp-who"></div>
+        <button id="playBtn" class="btn block gp-play">🔥 Engega la planxa!</button>
+      </div>
+      <div class="gp-mini-rank">
+        <div class="section-title" style="margin-top:0">🏆 Rànquing total</div>
+        <div id="miniRank"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Joc -->
+  <section id="game" class="gp-screen hidden">
+    <div class="cr-hud pl-hud">
+      <div class="gp-stat"><small>Punts</small><b id="hudScore">0</b></div>
+      <div id="hudTimeBox" class="gp-stat gp-time cr-time"><small>Temps</small><b id="hudTime">1:00</b><i id="hudBar"></i></div>
+      <div id="hudStreakBox" class="gp-stat pl-streak"><small>Ratxa</small><b id="hudStreak">–</b></div>
+      <button id="soundBtn" class="gp-quit cr-snd" aria-label="So">🔊</button>
+      <button id="quitBtn" class="gp-quit" aria-label="Sortir del joc">✕</button>
+    </div>
+    <div id="stage" class="pl-stage">
+      <div id="shirts" class="pl-shirts"></div>
+      <div id="hudMsg" class="pl-msg">Toca el dorsal de la primera jugadora!</div>
+      <div id="tray" class="pl-tray"></div>
+      <canvas id="fx" class="cr-fx"></canvas>
+      <div id="fxl" class="cr-fxl"></div>
+    </div>
+  </section>
+
+  <!-- Final -->
+  <section id="over" class="gp-screen hidden">
+    <div class="gp-over">
+      <div class="gp-over-card">
+        <div class="gp-logo">🏁</div>
+        <h2>Fi de la partida!</h2>
+        <div class="gp-final"><b id="finalScore">0</b><span>punts</span></div>
+        <p id="finalInfo" class="gp-lead"></p>
+        <div class="gp-over-actions">
+          <button id="againBtn" class="btn">↻ Tornar a jugar</button>
+          <button id="overRankBtn" class="btn secondary">🏆 Rànquing</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rànquing -->
+  <div id="rank" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card gp-rank-card">
+      <div class="rx-head"><h3>🏆 Rànquing · Planxa el dorsal!</h3><button class="icon-btn rx-x" id="rankClose" aria-label="Tancar">✕</button></div>
+      <div class="rx-tabs" id="rankTabs">
+        <button data-p="all" class="on">Total</button><button data-p="week">Aquesta setmana</button>
+      </div>
+      <div id="rankList" class="gp-rank-list"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/planxa.js?v=21"></script>
+</body>
+</html>

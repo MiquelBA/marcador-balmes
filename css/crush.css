@@ -1,0 +1,93 @@
+/* =========================================================
+   BALMES CRUSH
+   ========================================================= */
+.cr-title { font-family: 'Bungee', var(--font) !important; color: #E5484D !important; text-shadow: 3px 3px 0 #F5B82E; letter-spacing: .02em; }
+#game.gp-screen { align-items: center; gap: 8px; }
+.cr-hud { display: grid; grid-template-columns: 1fr 1.3fr auto auto; gap: 8px; align-items: stretch; width: 100%; max-width: 560px; font-family: var(--font); }
+.cr-hud .gp-stat b { font-size: 1.45rem; }
+.cr-time { position: relative; overflow: visible; }
+.cr-time i { position: absolute; left: 6px; right: 6px; bottom: 3px; height: 3px; border-radius: 3px; background: var(--green-2); transform-origin: left; transition: transform .1s linear; }
+.cr-time.low i { background: #FF6B70; }
+.gp-time.plus::after { content: attr(data-plus); }
+.cr-snd { padding: .45em .7em; }
+.cr-msg { min-height: 1.5em; max-width: 560px; width: 100%; }
+
+.cr-board {
+  position: relative; width: min(100%, 560px, calc(100dvh - 230px)); aspect-ratio: 1; flex: none;
+  border-radius: 18px; padding: 0; touch-action: none; user-select: none; -webkit-user-select: none;
+  background:
+    linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 12.5% 12.5%,
+    linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 12.5% 12.5%,
+    radial-gradient(ellipse at 50% 30%, #1d2a8a 0%, #0b1050 60%, #070a35 100%);
+  box-shadow: 0 0 0 3px rgba(166,216,75,.55), 0 0 30px rgba(131,187,38,.35), 0 18px 40px rgba(0,0,0,.5), inset 0 0 40px rgba(0,0,0,.5);
+}
+@media (orientation: landscape) and (max-height: 500px) { .cr-board { width: min(100%, calc(100dvh - 150px)); } .cr-legend { display: none !important; } }
+.cr-tiles { position: absolute; inset: 0; overflow: hidden; border-radius: 18px; }
+.cr-tile { position: absolute; left: 0; top: 0; width: 12.5%; height: 12.5%; will-change: transform; cursor: pointer; }
+.cr-in { width: 100%; height: 100%; padding: 6%; transition: transform .15s; }
+.cr-in svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 3px 2px rgba(0,0,0,.4)); }
+.cr-tile.sel .cr-in { transform: scale(1.15); }
+.cr-tile.sel .cr-in svg { filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 2px #fff); }
+.cr-tile.pop .cr-in { animation: crPop .23s ease-in forwards; }
+@keyframes crPop { 0% { transform: scale(1); filter: brightness(1); } 40% { transform: scale(1.35); filter: brightness(2.2); } 100% { transform: scale(0); opacity: 0; filter: brightness(3); } }
+.cr-tile.hint .cr-in { animation: crHint .9s ease-in-out infinite; }
+@keyframes crHint { 0%, 100% { transform: scale(1) rotate(0); } 25% { transform: scale(1.12) rotate(-8deg); } 75% { transform: scale(1.12) rotate(8deg); } }
+
+/* Especials */
+.cr-tile[class*="sp-"] .cr-in { position: relative; }
+.cr-tile.sp-row .cr-in::after, .cr-tile.sp-col .cr-in::after {
+  content: ''; position: absolute; inset: 14% 10%; border-radius: 8px; mix-blend-mode: screen; pointer-events: none;
+  background: repeating-linear-gradient(var(--dir, 0deg), rgba(255,240,180,.95) 0 3px, transparent 3px 8px);
+  -webkit-mask: radial-gradient(circle, #000 55%, transparent 75%); mask: radial-gradient(circle, #000 55%, transparent 75%);
+  animation: crGlow 1s ease-in-out infinite;
+}
+.cr-tile.sp-col .cr-in::after { --dir: 90deg; }
+.cr-tile.sp-row .cr-in svg, .cr-tile.sp-col .cr-in svg { filter: drop-shadow(0 0 5px #FFB347) drop-shadow(0 0 10px #FF7A1A); }
+.cr-tile.sp-row .cr-in::before, .cr-tile.sp-col .cr-in::before { content: '🔥'; position: absolute; right: -2%; top: -4%; font-size: 1em; font-size: min(18px, 3.2vw); z-index: 1; }
+.cr-tile.sp-bomb .cr-in svg { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 12px #FF5A3C); animation: crBomb .8s ease-in-out infinite; }
+.cr-tile.sp-bomb .cr-in::before { content: '💥'; position: absolute; right: -2%; top: -4%; font-size: min(18px, 3.2vw); z-index: 1; }
+@keyframes crBomb { 50% { transform: scale(1.08); } }
+.cr-tile.sp-star .cr-in { animation: crSpin 3s linear infinite; }
+.cr-tile.sp-star .cr-in::after { content: ''; position: absolute; inset: 2%; border-radius: 50%; background: conic-gradient(#E5484D, #F5B82E, #3BB54A, #2F6FED, #9B5DE5, #E5484D); z-index: -1; filter: blur(3px); opacity: .9; }
+.cr-tile.sp-star .cr-in svg { filter: drop-shadow(0 0 6px #FFD34D); }
+@keyframes crSpin { to { transform: rotate(360deg); } }
+@keyframes crGlow { 50% { opacity: .45; } }
+
+/* Capes d'efectes */
+.cr-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; }
+.cr-fxl { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: visible; }
+.cr-flash { position: absolute; inset: 0; border-radius: 18px; mix-blend-mode: screen; }
+.cr-beam { position: absolute; background: radial-gradient(ellipse at center, #fff 0%, var(--col) 40%, transparent 72%); filter: blur(1px); }
+.cr-beam.row { left: -5%; right: -5%; height: 12.5%; transform-origin: center; }
+.cr-beam.col { top: -5%; bottom: -5%; width: 12.5%; transform-origin: center; }
+.cr-ring { position: absolute; border: 6px solid; border-radius: 50%; box-shadow: 0 0 20px currentColor, inset 0 0 20px rgba(255,255,255,.6); }
+.cr-name {
+  position: absolute; white-space: nowrap; font-family: 'Bungee', var(--font); font-size: clamp(1rem, 6.5vw, 1.7rem);
+  color: #fff; -webkit-text-stroke: 2px var(--dark); paint-order: stroke fill;
+  text-shadow: 0 0 12px var(--col), 0 3px 0 var(--dark), 0 5px 10px rgba(0,0,0,.5);
+}
+.cr-name.big { font-size: clamp(1.4rem, 9vw, 2.5rem); }
+.cr-name span { color: var(--col); -webkit-text-stroke: 2px #fff; }
+.cr-big {
+  position: absolute; left: 50%; top: 45%; text-align: center; white-space: nowrap; line-height: 1.05;
+  font-family: 'Bungee', var(--font); font-size: clamp(1.8rem, 10vw, 3.4rem); color: #fff;
+  -webkit-text-stroke: 3px #1F3685; paint-order: stroke fill;
+  text-shadow: 0 0 18px #5076BB, 0 5px 0 #1F3685, 0 10px 20px rgba(0,0,0,.6); z-index: 5;
+}
+.cr-big small { display: block; font-size: .45em; -webkit-text-stroke: 1.5px #1F3685; color: var(--green-2); }
+.cr-big.gold { color: #FFE27A; -webkit-text-stroke-color: #8A4B00; text-shadow: 0 0 24px #FFB800, 0 5px 0 #8A4B00, 0 10px 24px rgba(0,0,0,.6); }
+.cr-big.fire { color: #FFD9A0; -webkit-text-stroke-color: #8E1C22; text-shadow: 0 0 22px #FF5A1A, 0 5px 0 #8E1C22, 0 10px 24px rgba(0,0,0,.6); }
+.cr-big b { -webkit-text-stroke: 3px #fff; }
+.cr-pts { position: absolute; font-family: 'Bungee', var(--font); font-size: clamp(.9rem, 4.5vw, 1.3rem); color: var(--green-2); -webkit-text-stroke: 1.5px #0b1050; paint-order: stroke fill; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+
+/* Llegenda: quina samarreta és de qui */
+.cr-legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 560px; }
+.cr-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px 3px 3px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid var(--line); font-family: var(--font); font-weight: 700; font-size: .78rem; }
+.cr-chip b { display: inline-grid; place-items: center; min-width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--col); color: #fff; font-family: 'Bungee', var(--font); font-size: .75rem; box-shadow: inset 0 -2px 0 var(--dark); }
+
+@media (orientation: portrait) {
+  body.playing .page-head { padding-top: 8px; padding-bottom: 8px; }
+  body.playing .page-head h1 { font-size: 1rem; }
+  body.playing .page-head h1 .team-cat, body.playing #rankBtn span { display: none; }
+}
+@media (max-width: 400px) { .cr-hud .gp-quit span { display: none; } }
