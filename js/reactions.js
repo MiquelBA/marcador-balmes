@@ -2,8 +2,8 @@
    Reaccions: GIFs (de GIPHY) i missatges ràpids que l'administrador
    envia i que surten a la pantalla de tots els pares alhora.
    ============================================================ */
-import { sb, esc, toast } from './common.js?v=12';
-import { GIPHY_KEY } from './config.js?v=12';
+import { sb, esc, toast } from './common.js?v=13';
+import { GIPHY_KEY } from './config.js?v=13';
 
 /* ---------- Pantalla dels pares: mostrar una reacció ---------- */
 let current = null;
