@@ -1,11 +1,11 @@
 import {
   sb, loadTeam, syncServerClock, serverNow, remainingMs, fmtClock, ordinal, fmtDate, esc, sides,
   keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
-} from './common.js?v=13';
-import { showFinalEffect } from './effects.js?v=13';
-import { play as playMascot, createDetector, EVENT_NAMES, load3D, clips3D, previewClip } from './mascot.js?v=13';
-import { applyXmas } from './xmas.js?v=13';
-import { showReaction } from './reactions.js?v=13';
+} from './common.js?v=14';
+import { showFinalEffect } from './effects.js?v=14';
+import { play as playMascot, createDetector, EVENT_NAMES, load3D, clips3D, previewClip } from './mascot.js?v=14';
+import { applyXmas } from './xmas.js?v=14';
+import { showReaction } from './reactions.js?v=14';
 
 applyXmas();
 const detector = createDetector();
@@ -143,9 +143,9 @@ function subscribe() {
 }
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && team) { syncServerClock(); fetchLatest(); }
+  if (document.visibilityState === 'visible' && team && !DEMO) { syncServerClock(); fetchLatest(); }
 });
-setInterval(() => team && document.visibilityState === 'visible' && fetchLatest(), 30000);
+setInterval(() => team && !DEMO && document.visibilityState === 'visible' && fetchLatest(), 30000);
 
 async function lastFinishedInfo() {
   const { data } = await sb.from('matches').select('*').eq('team_id', team.id)

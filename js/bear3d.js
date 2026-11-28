@@ -3,7 +3,7 @@
    Es carrega en segon pla; mentre no està llest (o si el mòbil
    no pot fer 3D) el marcador fa servir l'ós 2D.
    ============================================================ */
-const MODEL_URL = 'assets/mascota.glb?v=13';
+const MODEL_URL = 'assets/mascota.glb?v=14';
 
 let THREE = null;
 let state = 'idle';            // idle | loading | ready | failed

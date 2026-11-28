@@ -1,6 +1,6 @@
-import { esc, outcome } from './common.js?v=13';
-import { finalBear } from './mascot.js?v=13';
-import { XMAS_COLORS } from './xmas.js?v=13';
+import { esc, outcome } from './common.js?v=14';
+import { finalBear } from './mascot.js?v=14';
+import { XMAS_COLORS } from './xmas.js?v=14';
 
 const BASE_COLORS = ['#83BB26', '#A6D84B', '#1F3685', '#5076BB', '#FFFFFF'];
 const isX = () => document.body.classList.contains('xmas');

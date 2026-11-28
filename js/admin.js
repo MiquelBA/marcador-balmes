@@ -1,9 +1,9 @@
 import {
   sb, teamSlug, loadTeam, syncServerClock, serverNow, remainingMs, fmtClock, ordinal, fmtDate, esc, sides,
   keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
-} from './common.js?v=13';
-import { showFinalEffect } from './effects.js?v=13';
-import { openReactionPanel } from './reactions.js?v=13';
+} from './common.js?v=14';
+import { showFinalEffect } from './effects.js?v=14';
+import { openReactionPanel } from './reactions.js?v=14';
 
 const $ = (id) => document.getElementById(id);
 const PIN_KEY = `mb_pin_${teamSlug}`;
