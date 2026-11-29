@@ -679,3 +679,50 @@ body.xmas .rx-text .rx-card { border-color: #D62C3A; }
 .viewers-chip.hidden { display: none; }
 .viewers-chip.adm { margin: 0; padding: .25em .7em; font-size: .9rem; }
 .viewers-inline { color: #fff; letter-spacing: 0; font-weight: 700; margin-left: .3em; }
+
+/* =========================================================
+   Pantalla d'inici (disseny "minimal": capçalera gran + jocs)
+   ========================================================= */
+.start-overlay.home {
+  display: block; text-align: left; padding: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: radial-gradient(ellipse at 50% 0%, #0b0b5c 0%, #03032a 62%); backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.home-wrap { max-width: 440px; margin: 0 auto; padding: max(64px, calc(env(safe-area-inset-top) + 48px)) 26px max(28px, env(safe-area-inset-bottom)); font-family: var(--font); }
+.home-logo { background: #fff; border-radius: 10px; padding: 6px 10px; display: inline-block; }
+.home-logo img { height: 36px; display: block; }
+.home-cat { margin-top: 30px; color: var(--green-2); font-weight: 800; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.home-title { font-size: clamp(2.3rem, 11vw, 2.75rem); line-height: 1.02; margin: 8px 0 0; font-weight: 900; letter-spacing: -.01em; }
+.home-title em { font-style: normal; color: var(--green-2); }
+.home-hint { font-family: var(--font-body); color: var(--muted); font-size: .92rem; line-height: 1.5; margin: 14px 0 26px; max-width: 300px; }
+.home-btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer;
+  border: 0; border-radius: 999px; padding: 14px 14px 14px 26px; background: var(--green); color: var(--navy);
+  font-family: var(--font); font-weight: 800; font-size: 1.2rem;
+  box-shadow: inset 0 0 0 2px var(--green-2), 0 10px 30px rgba(131,187,38,.25);
+}
+.home-btn:active { transform: scale(.98); }
+.home-arr { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--green-2); font-size: 1.15rem; flex: none; }
+
+/* Secció de jocs (inici i pantalla sense partit) */
+.games-sec { margin-top: 44px; text-align: left; }
+.games-title { display: flex; align-items: center; gap: 14px; color: var(--muted); font-weight: 800; font-size: .72rem; letter-spacing: .24em; margin-bottom: 14px; font-family: var(--font); }
+.games-title::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.game-row { display: flex; align-items: center; gap: 14px; padding: 13px 14px; margin-bottom: 10px; border-radius: 16px; text-decoration: none; color: #fff; background: var(--panel); border: 1px solid var(--line); font-family: var(--font); }
+.game-row:active { transform: scale(.98); }
+.gr-ico { width: 46px; height: 46px; flex: none; border-radius: 12px; display: grid; place-items: center; font-size: 1.5rem; background: rgba(255,255,255,.08); }
+.gr-txt { flex: 1; min-width: 0; }
+.gr-txt b { display: block; font-size: 1rem; font-weight: 800; }
+.gr-txt small { display: block; font-family: var(--font-body); color: var(--muted); font-size: .8rem; margin-top: 2px; }
+.gr-txt .hard-tag { display: inline-block; margin: 6px 0 0; }
+.gr-chev { color: var(--muted); font-size: 1.4rem; }
+.empty .games-sec { max-width: 420px; margin-left: auto; margin-right: auto; }
+
+/* Mòbil en horitzontal: capçalera a l'esquerra, jocs a la dreta */
+@media (orientation: landscape) and (max-height: 600px) {
+  .home-wrap { max-width: 860px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: center; min-height: 100dvh;
+    padding: max(20px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) 20px max(28px, env(safe-area-inset-left)); }
+  .home-cat { margin-top: 16px; }
+  .home-title { font-size: clamp(1.8rem, 9dvh, 2.4rem); }
+  .home-hint { margin: 8px 0 16px; }
+  .home-wrap .games-sec { margin-top: 0; }
+}

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=19">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js" defer></script>
 </head>
 <body class="court-bg">
@@ -78,9 +78,10 @@
       <p>Quan comenci el partit, el marcador apareixerà aquí automàticament.</p>
       <div id="lastMatch"></div>
       <p><a class="btn secondary" href="historial.html">📋 Veure l'historial</a></p>
-      <div class="game-links">
-        <a class="game-link" href="planxa.html">👕 Juga a Planxa el dorsal!</a>
-        <a class="game-link" href="joc.html">🧩 Juga a La Pissarra d'en Pau <em class="hard-tag">⚠️ Difícil</em></a>
+      <div class="games-sec">
+        <div class="games-title">JOCS</div>
+        <a class="game-row" href="planxa.html"><span class="gr-ico">👕</span><span class="gr-txt"><b>Planxa el dorsal!</b><small>Posa el dorsal a cada jugadora</small></span><span class="gr-chev">›</span></a>
+        <a class="game-row" href="joc.html"><span class="gr-ico">🧩</span><span class="gr-txt"><b>La Pissarra d'en Pau</b><small>Copia la jugada d'en Pau</small><em class="hard-tag">⚠️ Difícil</em></span><span class="gr-chev">›</span></a>
       </div>
     </div>
   </section>
@@ -96,16 +97,19 @@
   </div>
 
   <!-- Capa d'inici: un toc per entrar (pantalla completa i pantalla sempre encesa) -->
-  <div id="start" class="start-overlay">
-    <div class="start-card">
-      <div class="logo-white"><img src="https://balmes.escolapia.cat/wp-content/uploads/logo-caixa-EP-Balmes-1.png" alt="Escola Pia Balmes" onerror="this.parentNode.style.display='none'"></div>
-      <h1>Marcador en directe</h1>
-      <div class="team-cat big" data-team-cat>Bàsquet Prealeví Femení</div>
-      <p>Posa el mòbil en horitzontal 📱↔️ i viu el partit en directe.</p>
-      <button id="startBtn" class="btn block">🏀 Entrar al partit</button>
-      <div class="game-links">
-        <a class="game-link" href="planxa.html">👕 Juga a Planxa el dorsal!</a>
-        <a class="game-link" href="joc.html">🧩 Juga a La Pissarra d'en Pau <em class="hard-tag">⚠️ Difícil</em></a>
+  <div id="start" class="start-overlay home">
+    <div class="home-wrap">
+      <div class="home-main">
+        <div class="logo-white home-logo"><img src="https://balmes.escolapia.cat/wp-content/uploads/logo-caixa-EP-Balmes-1.png" alt="Escola Pia Balmes" onerror="this.parentNode.style.display='none'"></div>
+        <div class="home-cat" data-team-cat>Bàsquet Prealeví Femení</div>
+        <h1 class="home-title">Marcador<br><em>en directe.</em></h1>
+        <p class="home-hint">Posa el mòbil en horitzontal i viu cada cistella com si fossis a la grada.</p>
+        <button id="startBtn" class="home-btn"><span>🏀&nbsp; Entrar al partit</span><span class="home-arr">→</span></button>
+      </div>
+      <div class="games-sec">
+        <div class="games-title">JOCS</div>
+        <a class="game-row" href="planxa.html"><span class="gr-ico">👕</span><span class="gr-txt"><b>Planxa el dorsal!</b><small>Posa el dorsal a cada jugadora</small></span><span class="gr-chev">›</span></a>
+        <a class="game-row" href="joc.html"><span class="gr-ico">🧩</span><span class="gr-txt"><b>La Pissarra d'en Pau</b><small>Copia la jugada d'en Pau</small><em class="hard-tag">⚠️ Difícil</em></span><span class="gr-chev">›</span></a>
       </div>
     </div>
   </div>
@@ -119,6 +123,6 @@
     </div>
   </div>
 
-  <script type="module" src="js/viewer.js?v=18"></script>
+  <script type="module" src="js/viewer.js?v=19"></script>
 </body>
 </html>
