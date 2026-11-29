@@ -687,11 +687,12 @@ body.xmas .rx-text .rx-card { border-color: #D62C3A; }
   display: block; text-align: left; padding: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
   background: radial-gradient(ellipse at 50% 0%, #0b0b5c 0%, #03032a 62%); backdrop-filter: none; -webkit-backdrop-filter: none;
 }
-.home-wrap { max-width: 440px; margin: 0 auto; padding: max(64px, calc(env(safe-area-inset-top) + 48px)) 26px max(28px, env(safe-area-inset-bottom)); font-family: var(--font); }
+.home-wrap { max-width: 440px; margin: 0 auto; padding: max(58px, calc(env(safe-area-inset-top) + 44px)) 26px max(28px, env(safe-area-inset-bottom)); font-family: var(--font); }
 .home-logo { background: #fff; border-radius: 10px; padding: 6px 10px; display: inline-block; }
 .home-logo img { height: 36px; display: block; }
-.home-cat { margin-top: 30px; color: var(--green-2); font-weight: 800; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
-.home-title { font-size: clamp(2.3rem, 11vw, 2.75rem); line-height: 1.02; margin: 8px 0 0; font-weight: 900; letter-spacing: -.01em; }
+.home-school { font-weight: 800; font-size: .95rem; letter-spacing: .02em; color: #fff; }
+.home-cat { margin-top: 3px; color: var(--green-2); font-weight: 800; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; }
+.home-title { font-size: clamp(2.3rem, 11vw, 2.75rem); line-height: 1.02; margin: 22px 0 0; font-weight: 900; letter-spacing: -.01em; }
 .home-title em { font-style: normal; color: var(--green-2); }
 .home-hint { font-family: var(--font-body); color: var(--muted); font-size: .92rem; line-height: 1.5; margin: 14px 0 26px; max-width: 300px; }
 .home-btn {
@@ -721,7 +722,6 @@ body.xmas .rx-text .rx-card { border-color: #D62C3A; }
 @media (orientation: landscape) and (max-height: 600px) {
   .home-wrap { max-width: 860px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: center; min-height: 100dvh;
     padding: max(20px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) 20px max(28px, env(safe-area-inset-left)); }
-  .home-cat { margin-top: 16px; }
   .home-title { font-size: clamp(1.8rem, 9dvh, 2.4rem); }
   .home-hint { margin: 8px 0 16px; }
   .home-wrap .games-sec { margin-top: 0; }
