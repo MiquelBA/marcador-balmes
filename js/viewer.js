@@ -1,11 +1,12 @@
 import {
   sb, loadTeam, syncServerClock, serverNow, remainingMs, fmtClock, ordinal, fmtDate, esc, sides,
   keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
-} from './common.js?v=17';
-import { showFinalEffect } from './effects.js?v=17';
-import { play as playMascot, createDetector, EVENT_NAMES, load3D, clips3D, previewClip } from './mascot.js?v=17';
-import { applyXmas } from './xmas.js?v=17';
-import { showReaction } from './reactions.js?v=17';
+  watchViewers, viewersText,
+} from './common.js?v=18';
+import { showFinalEffect } from './effects.js?v=18';
+import { play as playMascot, createDetector, EVENT_NAMES, load3D, clips3D, previewClip } from './mascot.js?v=18';
+import { applyXmas } from './xmas.js?v=18';
+import { showReaction } from './reactions.js?v=18';
 
 applyXmas();
 const detector = createDetector();
@@ -129,6 +130,22 @@ function tick() {
 }
 (function loop() { tick(); requestAnimationFrame(loop); })();
 
+/* ---------- Persones connectades ---------- */
+let viewers = 0;
+function paintViewers(n) {
+  const chip = $('viewersChip'); if (!chip) return;
+  const up = n > viewers; viewers = n;
+  chip.querySelector('b').textContent = n;
+  chip.classList.toggle('hidden', n < 1);
+  if (up) chip.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 350 });
+}
+$('viewersChip')?.addEventListener('click', (e) => { e.stopPropagation(); toast(`👀 ${viewersText(viewers)}`, 2800); });
+
+/* ---------- Menú de jocs ---------- */
+$('gamesBtn')?.addEventListener('click', () => $('gamesMenu').classList.remove('hidden'));
+$('gamesClose')?.addEventListener('click', () => $('gamesMenu').classList.add('hidden'));
+$('gamesMenu')?.addEventListener('click', (e) => { if (e.target === $('gamesMenu')) $('gamesMenu').classList.add('hidden'); });
+
 /* ---------- Temps real ---------- */
 function subscribe() {
   sb.channel(`matches-${team.id}`)
@@ -166,6 +183,7 @@ async function lastFinishedInfo() {
     await syncServerClock();
     await fetchLatest();
     subscribe();
+    watchViewers(team.id, { track: true, onCount: paintViewers });
   } catch (e) {
     console.error(e);
     toast('Error de connexió. Torna-ho a provar.', 4000);

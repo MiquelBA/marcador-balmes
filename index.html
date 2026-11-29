@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-  <link rel="stylesheet" href="css/style.css?v=17">
+  <link rel="stylesheet" href="css/style.css?v=18">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js" defer></script>
 </head>
 <body class="court-bg">
@@ -27,7 +27,7 @@
     <header class="board-top">
       <div class="brand">
         <img class="emblem" src="https://balmes.escolapia.cat/wp-content/uploads/cropped-fav-270x270.png" alt="" onerror="this.style.display='none'">
-        <div class="brand-text"><b>Escola Pia Balmes</b><em class="team-cat" data-team-cat>Bàsquet Prealeví Femení</em><span id="liveLabel" class="live-dot">EN DIRECTE</span></div>
+        <div class="brand-text"><b>Escola Pia Balmes</b><em class="team-cat" data-team-cat>Bàsquet Prealeví Femení</em><span id="liveLabel" class="live-dot">EN DIRECTE</span><button id="viewersChip" class="viewers-chip hidden" aria-label="Persones connectades">👀 <b>1</b></button></div>
       </div>
       <div class="clock-wrap">
         <div id="clock" class="clock-box">10:00</div>
@@ -64,7 +64,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/></svg>
           <span>Historial</span>
         </a>
-        <a class="pill-btn" href="planxa.html" aria-label="Juga a Planxa el dorsal!" title="Juga a Planxa el dorsal!"><span>👕 Joc</span></a>
+        <button id="gamesBtn" class="pill-btn" aria-label="Jocs" title="Jocs">🎮<span>Jocs</span></button>
       </div>
     </footer>
   </main>
@@ -78,7 +78,10 @@
       <p>Quan comenci el partit, el marcador apareixerà aquí automàticament.</p>
       <div id="lastMatch"></div>
       <p><a class="btn secondary" href="historial.html">📋 Veure l'historial</a></p>
-      <p><a class="game-link" href="planxa.html">👕 Juga a Planxa el dorsal!</a></p>
+      <div class="game-links">
+        <a class="game-link" href="planxa.html">👕 Juga a Planxa el dorsal!</a>
+        <a class="game-link" href="joc.html">🧩 Juga a La Pissarra d'en Pau <em class="hard-tag">⚠️ Difícil</em></a>
+      </div>
     </div>
   </section>
 
@@ -100,10 +103,22 @@
       <div class="team-cat big" data-team-cat>Bàsquet Prealeví Femení</div>
       <p>Posa el mòbil en horitzontal 📱↔️ i viu el partit en directe.</p>
       <button id="startBtn" class="btn block">🏀 Entrar al partit</button>
-      <a class="game-link" href="planxa.html">👕 Juga a Planxa el dorsal!</a>
+      <div class="game-links">
+        <a class="game-link" href="planxa.html">👕 Juga a Planxa el dorsal!</a>
+        <a class="game-link" href="joc.html">🧩 Juga a La Pissarra d'en Pau <em class="hard-tag">⚠️ Difícil</em></a>
+      </div>
     </div>
   </div>
 
-  <script type="module" src="js/viewer.js?v=17"></script>
+  <!-- Menú de jocs -->
+  <div id="gamesMenu" class="modal hidden" role="dialog" aria-modal="true" aria-label="Jocs">
+    <div class="modal-card games-card">
+      <div class="rx-head"><h3>🎮 Jocs de l'equip</h3><button class="icon-btn rx-x" id="gamesClose" aria-label="Tancar">✕</button></div>
+      <a class="game-opt" href="planxa.html"><span class="go-ico">👕</span><span><b>Planxa el dorsal!</b><small>Posa el dorsal a cada jugadora, ràpid!</small></span></a>
+      <a class="game-opt" href="joc.html"><span class="go-ico">🧩</span><span><b>La Pissarra d'en Pau <em class="hard-tag">⚠️ Difícil</em></b><small>Copia la jugada d'en Pau</small></span></a>
+    </div>
+  </div>
+
+  <script type="module" src="js/viewer.js?v=18"></script>
 </body>
 </html>

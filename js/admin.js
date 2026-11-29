@@ -1,9 +1,10 @@
 import {
   sb, teamSlug, loadTeam, syncServerClock, serverNow, remainingMs, fmtClock, ordinal, fmtDate, esc, sides,
   keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
-} from './common.js?v=17';
-import { showFinalEffect } from './effects.js?v=17';
-import { openReactionPanel } from './reactions.js?v=17';
+  watchViewers, viewersText,
+} from './common.js?v=18';
+import { showFinalEffect } from './effects.js?v=18';
+import { openReactionPanel } from './reactions.js?v=18';
 
 const $ = (id) => document.getElementById(id);
 const PIN_KEY = `mb_pin_${teamSlug}`;
@@ -76,7 +77,7 @@ async function goHome() {
   const live = list.find((m) => m.status === 'live');
   $('liveCard').innerHTML = live ? `
     <div class="card" style="border-color:var(--green)">
-      <div class="live-dot">EN JOC</div>
+      <div class="live-dot">EN JOC <span class="viewers-inline">· 👀 <b data-viewers>${viewers}</b> mirant</span></div>
       <div class="mc-teams" style="font-size:1.2rem;margin:.4em 0">Balmes <span style="color:var(--green-2)">${live.score_us}</span> – ${live.score_them} ${esc(live.opponent)}</div>
       <div class="mc-sub">${ordinal(live.current_period)} quart · ${fmtDate(live.match_date)}${live.location ? ' · ' + esc(live.location) : ''}</div>
       <button class="btn block" style="margin-top:12px" data-open="${live.id}">▶ Continuar el partit</button>
@@ -340,6 +341,14 @@ function tick() {
 }
 (function loop() { tick(); requestAnimationFrame(loop); })();
 
+/* ---------------- Persones connectades (l'admin no compta) ---------------- */
+let viewers = 0;
+function paintViewers(n) {
+  viewers = n;
+  document.querySelectorAll('[data-viewers]').forEach((el) => { el.textContent = n; });
+}
+$('viewersAdm')?.addEventListener('click', () => toast(`👀 ${viewersText(viewers)}`, 2800));
+
 /* ---------------- Temps real (per si hi ha dos administradors) ---------------- */
 function subscribe() {
   channel = sb.channel(`admin-${team.id}`)
@@ -359,6 +368,7 @@ document.addEventListener('visibilitychange', () => {
     if (!team) { document.body.innerHTML = '<div class="empty"><h2>Equip no trobat</h2></div>'; return; }
     syncServerClock();
     subscribe();
+    watchViewers(team.id, { onCount: paintViewers });
     const saved = store.get();
     if (saved && await checkPin(saved)) { pin = saved; goHome(); }
     else show('pinView');

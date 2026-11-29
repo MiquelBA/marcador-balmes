@@ -2,8 +2,8 @@
    LA PISSARRA DEL PAU — joc de memòria amb les jugadores de l'equip
    Es dibuixa una jugada (passades entre samarretes) i s'ha de repetir.
    ============================================================ */
-import { sb, teamSlug, loadTeam, esc, toast } from './common.js?v=17';
-import { applyXmas } from './xmas.js?v=17';
+import { sb, teamSlug, loadTeam, esc, toast } from './common.js?v=18';
+import { applyXmas } from './xmas.js?v=18';
 
 applyXmas({ garland: false });
 const $ = (id) => document.getElementById(id);
@@ -170,8 +170,13 @@ function hud(msg) {
   $('hudLives').textContent = '❤️'.repeat(G.lives) + '🤍'.repeat(3 - G.lives);
   if (msg) $('hudMsg').innerHTML = msg;
 }
+// Dificultat: 3 rondes fàcils (2, 3, 3 passades) i després +1 per ronda
+const EASY = 3;
+const seqLen = (r) => (r === 1 ? 2 : r <= EASY ? 3 : r);
+const stepMs = (r) => (r <= EASY ? 900 : Math.max(420, 820 - (r - EASY) * 45));
+const SHUFFLE_FROM = 6;
 function newSequence() {
-  const n = G.round + 2, seq = [];
+  const n = seqLen(G.round), seq = [];
   while (seq.length < n) {
     const c = shirts[Math.floor(Math.random() * shirts.length)];
     if (seq.length && seq[seq.length - 1] === c) continue;
@@ -189,7 +194,7 @@ async function showRound() {
   inkReset();
   $('ball').classList.add('hidden');
   await sleep(500); if (g !== G.gen) return;
-  const step = Math.max(420, 760 - G.round * 30);
+  const step = stepMs(G.round);
   ballAt(center(G.seq[0])); flash(G.seq[0], 'pulse');
   await sleep(step * 0.7); if (g !== G.gen) return;
   for (let i = 1; i < G.seq.length; i++) {
@@ -205,7 +210,7 @@ async function showRound() {
   await ink.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).finished.catch(() => {}); if (g !== G.gen) return;
   inkReset(); ink.animate([{ opacity: 1 }, { opacity: 1 }], { duration: 1, fill: 'forwards' });
   $('ball').classList.add('hidden');
-  if (G.round >= 4) {
+  if (G.round >= SHUFFLE_FROM) {
     hud('🔀 Les jugadores es mouen…');
     const slots = shuffle([...SLOTS.keys()]).slice(0, shirts.length);
     shirts.forEach((s, i) => moveShirt(s, slots[i]));
@@ -282,7 +287,7 @@ async function gameOver(why) {
   G.phase = 'over';
   const rounds = G.round - 1;
   $('finalScore').textContent = G.score;
-  $('finalInfo').innerHTML = `Has completat <b>${rounds}</b> ${rounds === 1 ? 'ronda' : 'rondes'} · jugada més llarga: <b>${Math.max(0, rounds + 2)}</b> passades`;
+  $('finalInfo').innerHTML = `Has completat <b>${rounds}</b> ${rounds === 1 ? 'ronda' : 'rondes'} · jugada més llarga: <b>${rounds ? seqLen(rounds) : 0}</b> passades`;
   if (why === 'time') $('finalInfo').innerHTML = '⏰ S\'ha acabat el temps!<br>' + $('finalInfo').innerHTML;
   show('over');
   if (!player || G.score <= 0) return;
@@ -343,6 +348,9 @@ $('rank').addEventListener('click', (e) => { if (e.target === $('rank')) $('rank
 $('rankBtn').onclick = () => openRank();
 $('overRankBtn').onclick = () => openRank();
 $('playBtn').onclick = startGame;
+$('helpBtn').onclick = () => $('help').classList.remove('hidden');
+$('helpClose').onclick = () => $('help').classList.add('hidden');
+$('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help').classList.add('hidden'); });
 $('quitBtn').onclick = () => {
   if (G.phase === 'idle' || G.phase === 'over') return;
   if (!confirm('Vols sortir del joc? Aquesta partida no comptarà.')) return;

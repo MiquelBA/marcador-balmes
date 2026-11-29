@@ -1,5 +1,5 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
-import { SUPABASE_URL, SUPABASE_KEY, DEFAULT_TEAM, SCHOOL, ENV } from './config.js?v=17';
+import { SUPABASE_URL, SUPABASE_KEY, DEFAULT_TEAM, SCHOOL, ENV } from './config.js?v=18';
 
 /* Distintiu visible a l'entorn de proves, perquè ningú el confongui amb el de veritat */
 if (ENV === 'proves') {
@@ -219,3 +219,21 @@ export function toast(msg, ms = 2200) {
 export function emblemImg(cls = 'emblem') {
   return `<img class="${cls}" src="${SCHOOL.emblem}" alt="" onerror="this.style.display='none'">`;
 }
+
+/* ---------- Persones connectades al marcador (Supabase Realtime Presence, sense taules) ---------- */
+export function watchViewers(teamId, { track = false, onCount } = {}) {
+  const key = (crypto.randomUUID?.() || `${Date.now()}-${Math.random()}`).slice(0, 36);
+  const ch = sb.channel(`viewers-${teamId}`, { config: { presence: { key } } });
+  const count = () => Object.values(ch.presenceState()).filter((metas) => metas.some((m) => m.role === 'viewer')).length;
+  ch.on('presence', { event: 'sync' }, () => onCount?.(count()));
+  const doTrack = () => ch.track({ role: 'viewer' }).catch(() => {});
+  ch.subscribe((status) => { if (status === 'SUBSCRIBED' && track && document.visibilityState === 'visible') doTrack(); });
+  if (track) {
+    // només compta qui té el marcador a la vista
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') doTrack(); else ch.untrack().catch(() => {});
+    });
+  }
+  return ch;
+}
+export const viewersText = (n) => `${n} ${n === 1 ? 'persona mirant' : 'persones mirant'} el partit ara mateix`;

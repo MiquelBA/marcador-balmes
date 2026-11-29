@@ -125,3 +125,13 @@
 .gp-time { position: relative; }
 @keyframes gpUp { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-14px); } }
 @media (orientation: portrait) and (max-width: 400px) { .gp-quit span { display: none; } }
+
+/* Inici senzill + botó d'ajuda */
+.gp-intro-card { position: relative; }
+.pl-help { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; cursor: pointer; font-family: var(--font); font-weight: 900; font-size: 1.2rem; color: #fff; background: #2457C5; box-shadow: 0 3px 0 #1F3685, 0 4px 10px rgba(0,0,0,.3); }
+.pl-help:active { transform: translateY(2px); }
+.pl-helpbody { font-family: var(--font-body); line-height: 1.45; overflow-y: auto; }
+.pl-helpbody p { margin: 0 0 10px; }
+.pl-helpbody b { color: var(--green-2); }
+.pp-story { font-size: 1.08rem; line-height: 1.5; background: #EEF3FF; border: 1.5px dashed #2457C5; border-radius: 12px; padding: 10px 12px; }
+.pp-story b { color: #2457C5; }

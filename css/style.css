@@ -659,3 +659,23 @@ body.xmas .rx-text .rx-card { border-color: #D62C3A; }
   background: var(--panel); border: 1.5px dashed rgba(255,255,255,.35);
 }
 .game-link:active { transform: scale(.97); }
+
+/* Enllaços als jocs */
+.game-links { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 14px; }
+.game-links .game-link { margin-top: 0; }
+.hard-tag { font-style: normal; font-size: .68rem; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; color: #3a2600; background: #F5B82E; border-radius: 999px; padding: .2em .6em; margin-left: .3em; white-space: nowrap; vertical-align: middle; }
+.games-card { width: min(440px, 100%); display: flex; flex-direction: column; gap: 10px; }
+.game-opt { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; text-decoration: none; color: #fff; background: var(--panel); border: 1px solid var(--line); }
+.game-opt:active { transform: scale(.98); }
+.game-opt .go-ico { font-size: 2rem; line-height: 1; }
+.game-opt b { display: block; font-family: var(--font); font-size: 1.02rem; }
+.game-opt small { display: block; color: var(--muted); font-size: .82rem; margin-top: 2px; }
+
+/* Persones connectades */
+.viewers-chip { display: inline-flex; align-items: center; gap: .3em; margin-left: .6em; padding: .15em .6em; border-radius: 999px; cursor: pointer;
+  font-family: var(--font); font-size: clamp(.62rem, 2.2dvh, .85rem); font-weight: 800; letter-spacing: 0; text-transform: none;
+  color: #fff; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); vertical-align: middle; }
+.viewers-chip b { display: inline !important; font-size: inherit !important; font-variant-numeric: tabular-nums; }
+.viewers-chip.hidden { display: none; }
+.viewers-chip.adm { margin: 0; padding: .25em .7em; font-size: .9rem; }
+.viewers-inline { color: #fff; letter-spacing: 0; font-weight: 700; margin-left: .3em; }

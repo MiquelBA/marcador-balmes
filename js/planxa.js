@@ -4,8 +4,8 @@
    Surten 5 jugadores; toca el dorsal de cadascuna per ordre.
    Error → −2 s i equip nou. Equip complet → +3 s. Brodats = doble.
    ============================================================ */
-import { sb, teamSlug, loadTeam, esc, toast } from './common.js?v=17';
-import { applyXmas } from './xmas.js?v=17';
+import { sb, teamSlug, loadTeam, esc, toast } from './common.js?v=18';
+import { applyXmas } from './xmas.js?v=18';
 
 applyXmas({ garland: false });
 const $ = (id) => document.getElementById(id);

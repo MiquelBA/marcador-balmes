@@ -6,8 +6,8 @@
    - Rellotge: comença a 1:00, combos i especials sumen segons,
      i cada cop corre una mica més de pressa.
    ============================================================ */
-import { sb, teamSlug, loadTeam, esc, toast } from './common.js?v=17';
-import { applyXmas } from './xmas.js?v=17';
+import { sb, teamSlug, loadTeam, esc, toast } from './common.js?v=18';
+import { applyXmas } from './xmas.js?v=18';
 
 applyXmas({ garland: false });
 const $ = (id) => document.getElementById(id);
