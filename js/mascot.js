@@ -39,19 +39,19 @@ function pickFresh(r, key, arr) {
 
 /* ---------- Catàleg ---------- */
 const TEXTS = {
-  ft: ['+1!', 'TIR LLIURE!', 'UN MÉS!', 'BÉ!', 'PUNTET!', 'DINS!'],
-  two: ['CISTELLA!', 'A DINS!', 'BONA!', 'QUINA JUGADA!', '+2!', 'OLÉ!', 'MOLT BÉ!', 'AIXÍ, SÍ!'],
-  three: ['TRIPLE!!', 'DES DE CASA!', 'BOMBA DE 3!', '3 PUNTS!', 'QUIN TRIPLE!', 'DES DE LLUNY!', 'TRIPLE DE MANUAL!'],
-  streak: ['EN RATXA! 🔥', 'IMPARABLES!', 'QUIN PARCIAL!', 'ESTEM ON FIRE!', 'NO HI HA QUI LES ATURI!', 'A TOPE!'],
-  lead: ['AL DAVANT!', 'JA GUANYEM!', 'SOM-HI!', 'PASSEM DAVANT!'],
-  comeback: ['REMUNTADA!', 'LA GIREM!', 'QUIN CAPGIR!', 'TORNEM A MANAR!'],
+  ft: ['+1!', 'TIR LLIURE!', 'UN MÉS!', 'BÉ!', 'UN PUNTET!', 'VAMOS!'],
+  two: ['CISTELLA!', 'A DINS!', 'BONA!', 'QUINA JUGADA!', '+2!', 'OLÉ!', 'MOLT BÉ!', 'SOM-HI!'],
+  three: ['TRIPLE!!', 'TRIPLAZO!', 'BOMBA DE 3!', '3 PUNTS!', 'QUIN TRIPLE!', 'DES DE LLUNY!', 'TRIPLE DE MANUAL!'],
+  streak: ['EN RATXA! 🔥', 'IMPARABLES!', 'GRAN PARCIAL!', 'ON FIRE!', 'VA VA VAAAAI!', 'GRANDEEEES!'],
+  lead: ['AL DAVANT!', 'JA GUANYEM!', 'SOM-HI!', 'PASSEM AL DAVANT!'],
+  comeback: ['REMUNTADA!', 'SÍ SE PUEDE!', 'VAAA QUE HO TENIM!', 'TORNEM A MANAR!'],
   tie: ['EMPAT!', 'TOT IGUALAT!', 'TORNEM A SER-HI!', 'IGUALEM!'],
-  rivalStreak: ['VINGA, QUE PODEM!', 'AMUNT BALMES!', 'DEFENSA!', 'CAP AMUNT, EQUIP!', 'ÀNIMS, NENES!', 'NO PASSA RES!'],
-  nervous: ['QUINS NERVIS!', 'AI, AI, AI...', 'NO PUC MIRAR!', 'QUE PATIM!', 'EL COR A MIL!', 'QUIN PATIMENT!'],
+  rivalStreak: ['VINGA, QUE PODEM!', 'AMUNT BALMES!', 'DEFENSA!', 'CAP AMUNT, EQUIP!', 'ÀNIMS!', 'NO PASSA RES!'],
+  nervous: ['QUINS NERVIS!', 'AI, AI, AI...', 'NO PUC MIRAR!', 'QUINA EMOCIÓ!', 'EL COR A MIL!', 'QUIN PATIMENT!'],
 };
 const XMAS_TEXTS = {
-  two: ['HO, HO, HO!', 'BON NADAL!'],
-  three: ['TRIPLE DE NADAL!', 'REGAL DE 3!'],
+  two: ['FUM, FUM, FUM!', 'BON NADAL!'],
+  three: ['TRIPLASSO DE NADAL!', 'TOMA REGALET DE 3!'],
   streak: ['CAGA, TIÓ! 🔥'],
 };
 

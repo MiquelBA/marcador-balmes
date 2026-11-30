@@ -3,7 +3,7 @@ import {
   keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
   watchViewers, viewersText,
 } from './common.js?v=18';
-import { showFinalEffect } from './effects.js?v=18';
+import { showFinalEffect } from './effects.js?v=19';
 import { openReactionPanel } from './reactions.js?v=18';
 
 const $ = (id) => document.getElementById(id);

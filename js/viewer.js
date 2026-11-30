@@ -3,8 +3,8 @@ import {
   keepAwake, goFullscreen, toggleFullscreen, canFullscreen, setupFullscreenButton, toast, outcome,
   watchViewers, viewersText,
 } from './common.js?v=18';
-import { showFinalEffect } from './effects.js?v=18';
-import { play as playMascot, createDetector, EVENT_NAMES, load3D, clips3D, previewClip } from './mascot.js?v=18';
+import { showFinalEffect } from './effects.js?v=19';
+import { play as playMascot, createDetector, EVENT_NAMES, load3D, clips3D, previewClip } from './mascot.js?v=19';
 import { applyXmas } from './xmas.js?v=18';
 import { showReaction } from './reactions.js?v=18';
 

@@ -1,5 +1,5 @@
 import { esc, outcome } from './common.js?v=18';
-import { finalBear } from './mascot.js?v=18';
+import { finalBear } from './mascot.js?v=19';
 import { XMAS_COLORS } from './xmas.js?v=18';
 
 const BASE_COLORS = ['#83BB26', '#A6D84B', '#1F3685', '#5076BB', '#FFFFFF'];
