@@ -726,3 +726,14 @@ body.xmas .rx-text .rx-card { border-color: #D62C3A; }
   .home-hint { margin: 8px 0 16px; }
   .home-wrap .games-sec { margin-top: 0; }
 }
+
+/* Admin: noms d'equip més grans i marcador una mica més petit (petició de l'admin) */
+.ctl .side .team-name {
+  font-size: clamp(1.15rem, 8.5dvh, 2.5rem); line-height: 1.1; padding: .12em .7em; max-height: calc(2.2em + .24em); justify-self: stretch; text-align: center;
+  white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere;
+}
+.ctl .side .score { font-size: min(21dvh, 8.5vw); }
+@media (orientation: portrait) {
+  .ctl .side .team-name { font-size: clamp(1.2rem, 6vw, 2rem); }
+  .ctl .side .score { font-size: min(12dvh, 24vw); }
+}
