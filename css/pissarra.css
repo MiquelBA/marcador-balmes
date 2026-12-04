@@ -8,7 +8,7 @@
 
 /* Inici */
 .gp-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 14px; max-width: 980px; width: 100%; margin: 0 auto; align-items: start; }
-@media (max-width: 720px) and (orientation: portrait) { .gp-intro { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .gp-intro { grid-template-columns: 1fr; } }
 .gp-intro-card, .gp-over-card, .gp-mini-rank {
   background: #FBFCFE; color: var(--navy); border-radius: 22px; padding: 18px 20px;
   box-shadow: 0 0 0 8px #C9CED8, 0 0 0 10px #8E95A3, 0 18px 40px rgba(0,0,0,.45);
